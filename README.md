@@ -1,4 +1,4 @@
-# BMIS 235 · HTML-4 · Nia's Star Academy
+# BMIS 235 · HTML-4 · Nia's Learning Villa
 
 **Name:** Christian Mohlenhoff  **GU username:** cmohlenhoff
 
@@ -20,6 +20,12 @@ The theme and reward shop are built for my daughter so I can keep adding lessons
 | Links are magic doors | `<a href>`, exact/case-sensitive file names | HTML-3 |
 | One closet of outfits | One `styles.css` styles every page | HTML-3 |
 
+## Bonus (beyond the assignment)
+Extra pages and animations for my daughter, kept in separate files (`fun.css`, `fun.js`) so the graded lessons stay the same:
+- Play Studio (`play.html`): unicorn dress-up and a sparkle drawing pad
+- Game Room (`games.html`): memory match, balloon pop, color hunt behind a parent PIN
+- Unicorn parades, floating balloons, tap sparkles, sounds, and emoji "doors" that whoosh to each page
+
 ## My path
 Path 2: Full build
 
@@ -39,4 +45,6 @@ What I fixed: _..._
 ## Files
 - `index.html` home · `learn.html` HTML lessons · `abc.html` ABC games · `rewards.html` reward shop
 - `styles.css` one stylesheet for every page
+- `fun.css` / `fun.js` bonus animations, games, and play page
+- `games.html` · `play.html` bonus pages
 - `script.js` stars (saved in the browser with `localStorage`), games, birthday note
