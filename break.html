@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Learning Villa · Break Time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fun.css">
+  <link rel="stylesheet" href="break.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">🦄 Nia's <span>Learning</span> Villa</a>
+    <nav aria-label="Main menu">
+      <a href="index.html">🏠 Home</a>
+      <a href="learn.html">💻 Learn HTML</a>
+      <a href="abc.html">🔤 ABCs</a>
+      <a href="play.html">🎨 Play</a>
+      <a href="games.html">🎮 Games 🔒</a>
+      <a href="break.html">🌈 Break Time</a>
+      <a href="rewards.html">🎟️ Rewards</a>
+    </nav>
+    <div class="header-tools">
+      <div class="star-counter" title="Tap me!"><span class="star-icon">⭐</span> <span class="star-count">0</span> <small>stars</small></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Top: what's on this page ===== -->
+    <section class="break-hero">
+      <div class="break-tv" aria-hidden="true">📺</div>
+      <h1>Break Time!</h1>
+      <p class="break-sub">Watch, learn, and get cozy. Tap a picture to jump there!</p>
+      <div class="break-jumps">
+        <a href="#tv" data-say="Nia's TV!">📺<small>Nia's TV</small></a>
+        <a href="#unicorn-facts" data-say="Unicorn and horse facts!">🦄<small>Unicorn facts</small></a>
+        <a href="#fashion-tips" data-say="Fashion tips!">👗<small>Fashion tips</small></a>
+        <a href="#breathing" data-say="Bubble breathing!">🫧<small>Calm down</small></a>
+      </div>
+    </section>
+
+    <!-- ===== Nia's TV: video shelves (break.js fills them in) ===== -->
+    <section class="break-box tv-box" id="tv">
+      <h2>📺 Nia's TV</h2>
+      <p class="break-note">Learning clips are free. Use your ⭐ stars to unlock the others. Once it's unlocked, it stays unlocked!</p>
+      <div class="shelf-tabs" id="shelf-tabs" role="tablist"></div>
+      <div class="clip-grid" id="clip-grid"></div>
+    </section>
+
+    <!-- ===== Unicorn & horse facts (flip cards) ===== -->
+    <section class="break-box" id="unicorn-facts">
+      <h2>🦄 Unicorn &amp; Horse Facts</h2>
+      <p class="break-note">Tap a card to flip it and hear the fact!</p>
+      <div class="flip-grid" id="fact-grid"></div>
+    </section>
+
+    <!-- ===== Fashion tips ===== -->
+    <section class="break-box" id="fashion-tips">
+      <h2>👗 Fashion Tips with Nia</h2>
+      <p class="break-note">Tap a tip to hear it. Then try it on your doll in the <a href="play.html#doll-section">Play Studio</a>!</p>
+      <div class="flip-grid" id="tip-grid"></div>
+    </section>
+
+    <!-- ===== Bubble breathing ===== -->
+    <section class="break-box" id="breathing">
+      <h2>🫧 Bubble Breathing</h2>
+      <p class="break-note">Feeling wiggly or sleepy? Breathe in while the bubble grows. Breathe out while it shrinks.</p>
+      <div class="breathe-stage">
+        <div class="breathe-bubble" id="breathe-bubble"><span id="breathe-word">Ready?</span></div>
+      </div>
+      <p class="breathe-count" id="breathe-count"></p>
+      <p style="text-align:center"><button class="btn purple" id="breathe-start">🫧 Start breathing</button></p>
+    </section>
+
+    <p class="grownup-row">
+      <button class="btn ghost" id="grownup-unlock">🔑 Grown-ups: unlock a video</button>
+    </p>
+  </main>
+
+  <!-- Unlock / watch pop-up -->
+  <div class="tv-pop hidden" id="tv-pop" role="dialog" aria-modal="true" aria-labelledby="tv-pop-title">
+    <div class="tv-pop-card">
+      <button class="tv-close" id="tv-close" aria-label="Close">✖</button>
+      <h3 id="tv-pop-title"></h3>
+      <div class="tv-pop-body" id="tv-pop-body"></div>
+    </div>
+  </div>
+
+  <footer>Made with 💖 for Nia · BMIS 235 HTML-4 (bonus page)</footer>
+  <script src="script.js"></script>
+  <script src="fun.js"></script>
+  <script src="voice.js"></script>
+  <script src="break.js"></script>
+</body>
+</html>

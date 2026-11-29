@@ -95,6 +95,9 @@ def dynamic_lines():
         f"Peekaboo! I see you, {kid}!",
         f"You caught a wishing star! Close your eyes and make a wish, {kid}!",
     }
+    # Drawing Studio + Break Time: every  say: "..."  field in their lists
+    for name in ("draw-studio.js", "break.js"):
+        lines |= set(re.findall(r'\bsay:\s*"((?:[^"\\]|\\.)*)"', read(name)))
     # (ABC page letters are recorded separately in audio/a.mp3 ... by abc-fix.js)
     return lines
 

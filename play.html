@@ -10,26 +10,35 @@
   <link rel="stylesheet" href="fun.css">
   <link rel="stylesheet" href="unicorn-show.css">
   <link rel="stylesheet" href="doll-runway.css">
+  <link rel="stylesheet" href="draw-studio.css">
 </head>
 <body>
   <header class="site-header">
     <a class="logo" href="index.html">🦄 Nia's <span>Learning</span> Villa</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="learn.html">Learn HTML</a>
-      <a href="abc.html">ABCs</a>
-      <a href="play.html">Play</a>
-      <a href="games.html">Games 🔒</a>
-      <a href="rewards.html">Rewards</a>
+    <nav aria-label="Main menu">
+      <a href="index.html">🏠 Home</a>
+      <a href="learn.html">💻 Learn HTML</a>
+      <a href="abc.html">🔤 ABCs</a>
+      <a href="play.html">🎨 Play</a>
+      <a href="games.html">🎮 Games 🔒</a>
+      <a href="break.html">🌈 Break Time</a>
+      <a href="rewards.html">🎟️ Rewards</a>
     </nav>
-    <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
+    <div class="header-tools">
+      <div class="star-counter" title="Tap me!"><span class="star-icon">⭐</span> <span class="star-count">0</span> <small>stars</small></div>
+    </div>
   </header>
 
   <main>
     <h1>Play Studio 🎨</h1>
+    <nav class="jump-row" aria-label="Jump to a game">
+      <a href="#unicorn-section">🦄 Unicorn</a>
+      <a href="#doll-section">👗 Doll</a>
+      <a href="#draw-studio">🖍️ Drawing</a>
+    </nav>
 
     <!-- ===== Unicorn Dress-Up ===== -->
-    <section class="lesson" style="border-left-color: var(--pink)">
+    <section class="lesson" style="border-left-color: var(--pink)" id="unicorn-section">
       <h2>🦄 Dress Up Your Unicorn</h2>
       <div class="studio">
         <div class="stage" id="stage">
@@ -341,34 +350,8 @@
       </div>
     </section>
 
-    <!-- ===== Sparkle Drawing ===== -->
-    <section class="draw-wrap">
-      <h2>🖍️ Sparkle Drawing</h2>
-      <div class="swatches">
-        <button class="swatch" style="background:#ff6fb5" data-pen="#ff6fb5" aria-label="pink"></button>
-        <button class="swatch" style="background:#9b5de5" data-pen="#9b5de5" aria-label="purple"></button>
-        <button class="swatch" style="background:#e63946" data-pen="#e63946" aria-label="red"></button>
-        <button class="swatch" style="background:#4cc9f0" data-pen="#4cc9f0" aria-label="blue"></button>
-        <button class="swatch" style="background:#ffd93d" data-pen="#ffd93d" aria-label="yellow"></button>
-        <button class="swatch" style="background:#3d2c5c" data-pen="#3d2c5c" aria-label="dark purple"></button>
-        <button class="btn yellow" id="rainbow-pen">🌈 Rainbow pen</button>
-      </div>
-      <div class="choices">
-        <span style="align-self:center;font-weight:700">Stamps:</span>
-        <button class="btn ghost" data-stamp="⭐">⭐</button>
-        <button class="btn ghost" data-stamp="🦄">🦄</button>
-        <button class="btn ghost" data-stamp="💖">💖</button>
-        <button class="btn ghost" data-stamp="🌸">🌸</button>
-        <button class="btn ghost" data-stamp="👑">👑</button>
-        <button class="btn ghost" data-stamp="🦋">🦋</button>
-        <label style="align-self:center;font-weight:700">Size <input type="range" id="pen-size" min="4" max="30" value="12"></label>
-      </div>
-      <canvas id="draw-pad" aria-label="Drawing area"></canvas>
-      <p>
-        <button class="btn" id="done-drawing">🎉 I'm done!</button>
-        <button class="btn ghost" id="clear-pad">🧽 Start over</button>
-      </p>
-    </section>
+    <!-- ===== Sparkle Drawing Studio (draw-studio.js builds everything inside) ===== -->
+    <section class="ds" id="draw-studio" aria-label="Sparkle Drawing Studio"></section>
   </main>
 
   <footer>Made with 💖 for Nia · BMIS 235 HTML-4 (bonus page)</footer>
@@ -377,5 +360,6 @@
   <script src="voice.js"></script>
   <script src="unicorn-show.js"></script>
   <script src="doll-runway.js"></script>
+  <script src="draw-studio.js"></script>
 </body>
 </html>

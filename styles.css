@@ -39,47 +39,77 @@ body {
 }
 
 /* ---- One menu, copied to every page ---- */
+/* Three neat parts: logo (left) · menu (middle) · sound + stars (right) */
 .site-header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas: "logo nav tools";
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 14px 24px;
-  background: var(--white);
-  border-bottom: 6px solid var(--pink);
+  gap: 8px 16px;
+  padding: 10px 22px;
+  background: rgba(255, 255, 255, .94);
+  backdrop-filter: blur(6px);
+  border-bottom: 5px solid var(--pink);
+  box-shadow: 0 4px 0 rgba(155, 93, 229, .12);
   position: sticky;
   top: 0;
   z-index: 10;
 }
 .logo {
-  font-size: 1.6rem;
+  grid-area: logo;
+  font-size: 1.55rem;
   font-weight: 700;
   color: var(--purple);
   text-decoration: none;
+  white-space: nowrap;
 }
 .logo span { color: var(--pink); }
 
+.site-header nav { grid-area: nav; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
 nav a {
   display: inline-block;
-  margin: 4px;
-  padding: 8px 16px;
+  padding: 7px 14px;
   border-radius: 999px;
   background: var(--purple-soft);
   color: var(--purple);
   font-weight: 600;
+  font-size: .95rem;
   text-decoration: none;
+  white-space: nowrap;
   transition: transform .15s, background .15s;
 }
 nav a:hover { transform: translateY(-3px) rotate(-2deg); background: var(--yellow); }
-nav a.active { background: var(--pink); color: var(--white); }
+nav a.active { background: var(--pink); color: var(--white); box-shadow: 0 3px 0 rgba(61, 44, 92, .18); }
 
+.header-tools { grid-area: tools; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .star-counter {
-  background: var(--yellow);
-  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: linear-gradient(135deg, var(--yellow), #ffe98a);
+  padding: 6px 16px 6px 10px;
   border-radius: 999px;
   font-weight: 700;
-  box-shadow: var(--shadow);
+  font-size: 1.15rem;
+  border: 3px solid var(--white);
+  box-shadow: 0 0 0 2px var(--yellow), var(--shadow);
+  white-space: nowrap;
+}
+.star-counter .star-icon { font-size: 1.4rem; display: inline-block; animation: star-twinkle 2.4s ease-in-out infinite; }
+.star-counter small { font-size: .85rem; font-weight: 600; }
+@keyframes star-twinkle { 0%, 100% { transform: rotate(0) scale(1); } 50% { transform: rotate(18deg) scale(1.15); } }
+
+/* Not enough room on one line: logo + stars on top, menu underneath */
+@media (max-width: 1400px) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas: "logo tools" "nav nav";
+    padding: 8px 16px 10px;
+  }
+}
+@media (max-width: 600px) {
+  .logo { font-size: 1.25rem; }
+  .site-header nav { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding-bottom: 4px; }
 }
 
 main { max-width: 1050px; margin: 0 auto; padding: 24px; }
