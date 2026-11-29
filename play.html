@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fun.css">
   <link rel="stylesheet" href="unicorn-show.css">
+  <link rel="stylesheet" href="doll-runway.css">
 </head>
 <body>
   <header class="site-header">
@@ -173,6 +174,173 @@
       </div>
     </section>
 
+    <!-- ===== Doll Dress-Up + Fashion Show (doll-runway.js) ===== -->
+    <section class="lesson" style="border-left-color: var(--purple)" id="doll-section">
+      <h2>👗 Dress Up Your Doll</h2>
+      <div class="studio">
+        <div class="stage doll-stage" id="doll-stage">
+          <div class="doll-box" id="doll-box">
+            <svg class="doll-svg" viewBox="0 0 200 340" role="img" aria-label="A doll you can dress up">
+              <defs>
+                <linearGradient id="doll-rainbow" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ff6fb5"/><stop offset=".25" stop-color="#ffd93d"/>
+                  <stop offset=".5" stop-color="#7be07b"/><stop offset=".75" stop-color="#4cc9f0"/><stop offset="1" stop-color="#9b5de5"/>
+                </linearGradient>
+              </defs>
+              <!-- hair, back layer (one style shows at a time) -->
+              <g class="hair-style" data-style="long"><path class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" d="M54 70 C 48 18, 152 18, 146 70 L 154 168 C 130 180, 70 180, 46 168 Z"/></g>
+              <g class="hair-style hidden" data-style="curly">
+                <circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="58" cy="60" r="20"/><circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="142" cy="60" r="20"/>
+                <circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="50" cy="92" r="20"/><circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="150" cy="92" r="20"/>
+                <circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="56" cy="122" r="18"/><circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="144" cy="122" r="18"/>
+                <circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="80" cy="34" r="20"/><circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="120" cy="34" r="20"/><circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="100" cy="28" r="20"/>
+              </g>
+              <g class="hair-style hidden" data-style="pigtails">
+                <ellipse class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="40" cy="104" rx="18" ry="30"/><ellipse class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="160" cy="104" rx="18" ry="30"/>
+                <circle fill="#ff6fb5" stroke="#3d2c5c" stroke-width="2" cx="50" cy="74" r="7"/><circle fill="#ff6fb5" stroke="#3d2c5c" stroke-width="2" cx="150" cy="74" r="7"/>
+              </g>
+              <g class="hair-style hidden" data-style="bun">
+                <circle class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" cx="100" cy="24" r="22"/>
+                <path fill="#ff6fb5" stroke="#3d2c5c" stroke-width="2" d="M82 38 Q100 30 118 38 L116 44 Q100 37 84 44 Z"/>
+              </g>
+              <g class="hair-style hidden" data-style="ponytail">
+                <path class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" d="M132 44 C 176 40, 180 110, 158 150 C 168 104, 150 72, 128 62 Z"/>
+              </g>
+              <!-- legs + shoes -->
+              <path class="skin-line" stroke="#f6c9a4" stroke-width="13" stroke-linecap="round" d="M88 240 L88 312 M112 240 L112 312"/>
+              <ellipse class="shoe" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="2.5" cx="85" cy="318" rx="13" ry="7"/>
+              <ellipse class="shoe" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="2.5" cx="115" cy="318" rx="13" ry="7"/>
+              <!-- dresses (one shows at a time) -->
+              <g class="dress-style" data-style="party">
+                <path class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" d="M74 126 L126 126 L130 172 L70 172 Z"/>
+                <path class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" d="M70 168 L130 168 L162 248 C 126 262, 74 262, 38 248 Z"/>
+                <path fill="#fff" opacity=".85" d="M68 166 L132 166 L132 174 L68 174 Z"/>
+              </g>
+              <g class="dress-style hidden" data-style="gown">
+                <path class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" d="M74 126 L126 126 L132 170 L170 302 C 130 316, 70 316, 30 302 L68 170 Z"/>
+                <path fill="#fff" opacity=".85" d="M68 164 L132 164 L133 174 L67 174 Z"/>
+                <path d="M100 174 C 96 220, 84 260, 70 300 M100 174 C 104 220, 116 260, 130 300" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+              </g>
+              <g class="dress-style hidden" data-style="tutu">
+                <path class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" d="M74 126 L126 126 L129 172 L71 172 Z"/>
+                <path class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" d="M66 168 L134 168 L166 214 Q154 226 144 214 Q132 228 122 214 Q110 228 100 214 Q90 228 78 214 Q68 228 56 214 Q46 226 34 214 Z"/>
+                <path fill="#fff" opacity=".45" d="M70 176 L130 176 L156 210 Q100 222 44 210 Z"/>
+              </g>
+              <g class="dress-style hidden" data-style="jumpsuit">
+                <path class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" d="M74 126 L126 126 L130 172 L128 302 L104 302 L100 214 L96 302 L72 302 L70 172 Z"/>
+                <path fill="#fff" opacity=".85" d="M70 164 L130 164 L130 172 L70 172 Z"/>
+              </g>
+              <!-- puffy sleeves + arms -->
+              <circle class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" cx="72" cy="134" r="11"/>
+              <circle class="fabric" fill="#ff6fb5" stroke="#3d2c5c" stroke-width="3" cx="128" cy="134" r="11"/>
+              <path class="skin-line" stroke="#f6c9a4" stroke-width="11" stroke-linecap="round" fill="none" d="M66 142 C 56 166, 52 186, 54 204 M134 142 C 144 166, 148 186, 146 204"/>
+              <circle class="skin" fill="#f6c9a4" stroke="#3d2c5c" stroke-width="2" cx="54" cy="208" r="7"/>
+              <circle class="skin" fill="#f6c9a4" stroke="#3d2c5c" stroke-width="2" cx="146" cy="208" r="7"/>
+              <!-- neck + head + face -->
+              <rect class="skin" fill="#f6c9a4" x="92" y="108" width="16" height="20"/>
+              <circle class="skin" fill="#f6c9a4" stroke="#3d2c5c" stroke-width="3" cx="100" cy="72" r="44"/>
+              <path class="hair" fill="#5a3825" stroke="#3d2c5c" stroke-width="3" d="M56 72 C 54 26, 146 26, 144 72 C 132 52, 116 46, 100 56 C 84 46, 68 52, 56 72 Z"/>
+              <ellipse fill="#3d2c5c" cx="84" cy="80" rx="6" ry="8"/><ellipse fill="#3d2c5c" cx="116" cy="80" rx="6" ry="8"/>
+              <circle fill="#fff" cx="86" cy="77" r="2.2"/><circle fill="#fff" cx="118" cy="77" r="2.2"/>
+              <path d="M77 72 L74 68 M81 70 L80 65 M123 72 L126 68 M119 70 L120 65" stroke="#3d2c5c" stroke-width="2"/>
+              <circle fill="#ff6fb5" opacity=".45" cx="73" cy="94" r="7"/><circle fill="#ff6fb5" opacity=".45" cx="127" cy="94" r="7"/>
+              <path d="M90 98 Q100 108 110 98" stroke="#e63946" stroke-width="3" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div class="accessory hidden" id="doll-crown"   style="left:50%;top:6%;transform:translate(-50%,-50%)">👑</div>
+            <div class="accessory hidden" id="doll-bow"     style="left:72%;top:10%;transform:translate(-50%,-50%) rotate(15deg);font-size:2rem">🎀</div>
+            <div class="accessory hidden" id="doll-flower"  style="left:29%;top:12%;transform:translate(-50%,-50%);font-size:1.8rem">🌸</div>
+            <div class="accessory hidden" id="doll-shades"  style="left:50%;top:23.5%;transform:translate(-50%,-50%);font-size:2.6rem">🕶️</div>
+            <div class="accessory hidden" id="doll-necklace" style="left:50%;top:37%;transform:translate(-50%,-50%);font-size:1.5rem">💎</div>
+            <div class="accessory hidden" id="doll-watch"   style="left:73%;top:58%;transform:translate(-50%,-50%);font-size:1.4rem">⌚</div>
+            <div class="accessory hidden" id="doll-purse"   style="left:24%;top:65%;transform:translate(-50%,-50%);font-size:2rem">👛</div>
+            <div class="accessory hidden" id="doll-mic"     style="left:78%;top:62%;transform:translate(-50%,-50%) rotate(-15deg);font-size:1.8rem">🎤</div>
+            <div class="accessory hidden" id="doll-butterfly" style="left:62%;top:52%;transform:translate(-50%,-50%);font-size:1.5rem">🦋</div>
+            <div class="accessory hidden" id="doll-wand"    style="left:22%;top:60%;transform:translate(-50%,-50%) rotate(-25deg);font-size:2rem">🪄</div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Skin</h3>
+          <div class="swatches">
+            <button class="swatch" style="background:#ffe0c7" data-skin="#ffe0c7" aria-label="light"></button>
+            <button class="swatch" style="background:#f6c9a4" data-skin="#f6c9a4" aria-label="peach"></button>
+            <button class="swatch" style="background:#e0a878" data-skin="#e0a878" aria-label="tan"></button>
+            <button class="swatch" style="background:#c68650" data-skin="#c68650" aria-label="golden brown"></button>
+            <button class="swatch" style="background:#8d5a3b" data-skin="#8d5a3b" aria-label="brown"></button>
+            <button class="swatch" style="background:#5c3a24" data-skin="#5c3a24" aria-label="dark brown"></button>
+          </div>
+          <h3>Hair</h3>
+          <div class="choices">
+            <button class="btn ghost toggle on" data-hair="long">💇‍♀️ Long</button>
+            <button class="btn ghost toggle" data-hair="curly">🌀 Curly</button>
+            <button class="btn ghost toggle" data-hair="pigtails">🎀 Pigtails</button>
+            <button class="btn ghost toggle" data-hair="bun">🍩 Bun</button>
+            <button class="btn ghost toggle" data-hair="ponytail">🐴 Ponytail</button>
+          </div>
+          <div class="swatches">
+            <button class="swatch" style="background:#5a3825" data-haircolor="#5a3825" aria-label="brown"></button>
+            <button class="swatch" style="background:#2b1d16" data-haircolor="#2b1d16" aria-label="black"></button>
+            <button class="swatch" style="background:#f3cf6b" data-haircolor="#f3cf6b" aria-label="blonde"></button>
+            <button class="swatch" style="background:#b5462a" data-haircolor="#b5462a" aria-label="red"></button>
+            <button class="swatch" style="background:#ff6fb5" data-haircolor="#ff6fb5" aria-label="pink"></button>
+            <button class="swatch" style="background:#9b5de5" data-haircolor="#9b5de5" aria-label="purple"></button>
+            <button class="swatch" style="background:#4cc9f0" data-haircolor="#4cc9f0" aria-label="blue"></button>
+          </div>
+          <h3>Outfit</h3>
+          <div class="choices">
+            <button class="btn ghost toggle on" data-dress="party">👗 Party dress</button>
+            <button class="btn ghost toggle" data-dress="gown">👸 Princess gown</button>
+            <button class="btn ghost toggle" data-dress="tutu">🩰 Tutu</button>
+            <button class="btn ghost toggle" data-dress="jumpsuit">✨ Pop-star suit</button>
+          </div>
+          <div class="swatches">
+            <button class="swatch" style="background:#ff6fb5" data-dresscolor="#ff6fb5" aria-label="pink"></button>
+            <button class="swatch" style="background:#9b5de5" data-dresscolor="#9b5de5" aria-label="purple"></button>
+            <button class="swatch" style="background:#e63946" data-dresscolor="#e63946" aria-label="red"></button>
+            <button class="swatch" style="background:#4cc9f0" data-dresscolor="#4cc9f0" aria-label="blue"></button>
+            <button class="swatch" style="background:#ffd93d" data-dresscolor="#ffd93d" aria-label="yellow"></button>
+            <button class="swatch" style="background:#ffffff" data-dresscolor="#ffffff" aria-label="white"></button>
+            <button class="btn yellow" data-dresscolor="url(#doll-rainbow)">🌈 Rainbow!</button>
+          </div>
+          <h3>Shoes</h3>
+          <div class="swatches">
+            <button class="swatch" style="background:#ff6fb5" data-shoe="#ff6fb5" aria-label="pink"></button>
+            <button class="swatch" style="background:#9b5de5" data-shoe="#9b5de5" aria-label="purple"></button>
+            <button class="swatch" style="background:#e63946" data-shoe="#e63946" aria-label="red"></button>
+            <button class="swatch" style="background:#ffd93d" data-shoe="#ffd93d" aria-label="gold"></button>
+            <button class="swatch" style="background:#ffffff" data-shoe="#ffffff" aria-label="white"></button>
+            <button class="swatch" style="background:#3d2c5c" data-shoe="#3d2c5c" aria-label="dark"></button>
+          </div>
+          <h3>Fashion &amp; sparkle</h3>
+          <div class="choices">
+            <button class="btn ghost toggle" data-doll="doll-crown">👑 Crown</button>
+            <button class="btn ghost toggle" data-doll="doll-bow">🎀 Bow</button>
+            <button class="btn ghost toggle" data-doll="doll-flower">🌸 Flower</button>
+            <button class="btn ghost toggle" data-doll="doll-shades">🕶️ Shades</button>
+            <button class="btn ghost toggle" data-doll="doll-necklace">💎 Necklace</button>
+            <button class="btn ghost toggle" data-doll="doll-watch">⌚ Pink watch</button>
+            <button class="btn ghost toggle" data-doll="doll-purse">👛 Purse</button>
+            <button class="btn ghost toggle" data-doll="doll-mic">🎤 K-pop mic</button>
+            <button class="btn ghost toggle" data-doll="doll-butterfly">🦋 Butterfly</button>
+            <button class="btn ghost toggle" data-doll="doll-wand">🪄 Wand</button>
+            <button class="btn ghost toggle" id="doll-glow">✨ Glow</button>
+          </div>
+          <h3>Where is she?</h3>
+          <div class="choices">
+            <button class="btn ghost" data-dollbg="#ffffff">⬜ Plain</button>
+            <button class="btn ghost" data-dollbg="linear-gradient(180deg,#ffb3d9,#efe4ff 60%,#c9f2c7)">🏰 Castle</button>
+            <button class="btn ghost" data-dollbg="linear-gradient(180deg,#3d2c5c,#9b5de5)">🌙 Night party</button>
+            <button class="btn ghost" data-dollbg="linear-gradient(180deg,#7fd8ff,#bff0ff 55%,#ffe6a8 56%,#ffd98a)">🏖️ Beach</button>
+            <button class="btn ghost" data-dollbg="radial-gradient(circle at 30% 30%,#ffffff 0 2px,transparent 3px) 0 0/40px 40px,linear-gradient(135deg,#ff6fb5,#9b5de5)">💖 Sparkle stage</button>
+          </div>
+          <p>
+            <button class="btn yellow" id="doll-surprise">🎲 Surprise me!</button>
+            <button class="btn" id="doll-show-off">💃 Show off my outfit!</button>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Sparkle Drawing ===== -->
     <section class="draw-wrap">
       <h2>🖍️ Sparkle Drawing</h2>
@@ -208,5 +376,6 @@
   <script src="fun.js"></script>
   <script src="voice.js"></script>
   <script src="unicorn-show.js"></script>
+  <script src="doll-runway.js"></script>
 </body>
 </html>

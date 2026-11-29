@@ -51,6 +51,7 @@ What I fixed: _..._
 - `script.js` stars (saved in the browser with `localStorage`), games, birthday note
 - `voice.js` + `audio/` recorded voices for everything the site says (see below)
 - `unicorn-show.js/.css` unicorn dress-up extras + the flying Unicorn Show · `birthday.js/.css` birthday banner · `abc-fix.js` ABC sounds
+- `doll-runway.js/.css` doll dress-up + the Fashion Show runway
 - `tools/make_voices.py` records voice clips for new spoken lines
 
 ## Voices (how the site talks)
@@ -59,3 +60,4 @@ Chrome's built-in speech hangs silently on Mac, so the site plays **recorded MP3
 - **Adding something new that talks:** call `say("...")`, then run `python3 tools/make_voices.py`. It finds every `say("...")`, `data-say`, and page title, plus the lines built from variables (listed in `dynamic_lines()`), and records only the missing ones. `--check` lists what's missing.
 - A missing clip falls back to the browser voice and logs `[voice] missing clip: ...` in the console.
 - Special voices: Daddy's notes (`audio/note-*.mp3`, `bday-note-*`), ABC letters (`audio/a.mp3`...), Unicorn Show crowd (`audio/show-*`), birthday banner (`audio/bday-*`).
+- Fashion Show audience: `audio/runway-*` (recorded with several voices so it sounds like a crowd).
