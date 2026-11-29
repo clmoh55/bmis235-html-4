@@ -3,7 +3,7 @@
 **Name:** Christian Mohlenhoff  **GU username:** cmohlenhoff
 
 **My live page (GitHub Pages):** https://clmoh55.github.io/bmis235-html-4/
-**My live page (Cloudflare):** _add your Cloudflare link here_
+**My live page (Cloudflare):** https://bmis235-html-4-4ux.pages.dev/
 
 **Instructions:** https://gu-27.github.io/html-module/html-4.html
 
