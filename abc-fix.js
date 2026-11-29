@@ -41,12 +41,12 @@
   window.say = function (text) {
     if (muted()) return;
     const clip = clipFor(text);
-    if (!clip) return speakWithBrowser(text);
+    if (!clip) return window.sayRecorded ? window.sayRecorded(text) : speakWithBrowser(text);
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     player.pause();
     player.src = AUDIO_FOLDER + clip + ".mp3";
     player.currentTime = 0;
-    player.play().catch(() => speakWithBrowser(text));
+    player.play().catch(() => (window.sayRecorded ? window.sayRecorded(text) : speakWithBrowser(text)));
   };
 
   /* ---------- 2. Animation styles ---------- */
