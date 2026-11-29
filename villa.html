@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- HEAD = info ABOUT the page. Nothing in here shows up on the screen. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Learning Villa · Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- ONE stylesheet for every page -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- bonus animations and play pages -->
+  <link rel="stylesheet" href="fun.css">
+  <link rel="stylesheet" href="birthday.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body data-balloons="yes">
+  <!-- BODY = everything you SEE. -->
+
+  <!-- One menu, copied onto every page (HTML-3) -->
+  <header class="site-header">
+    <a class="logo" href="villa.html"><span class="logo-icon" aria-hidden="true">🦄</span><span class="logo-words">Nia's <span>Learning</span> Villa</span><span class="logo-icon flip" aria-hidden="true">🏰</span></a>
+    <nav aria-label="Main menu">
+      <a href="villa.html">🏠 Villa Home</a>
+      <a href="learn.html">💻 Learn HTML</a>
+      <a href="abc.html">🔤 ABCs</a>
+      <a href="play.html">🎨 Play</a>
+      <a href="games.html">🎮 Games 🔒</a>
+      <a href="break.html">🌈 Break Time</a>
+      <a href="rewards.html">🎟️ Rewards</a>
+    </nav>
+    <div class="header-tools">
+      <div class="star-counter" title="Tap me!"><span class="star-icon">⭐</span> <span class="star-count">0</span> <small>stars</small></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Welcome: the first thing she sees, with a peek of the party below ===== -->
+    <section class="welcome" aria-labelledby="welcome-title">
+      <span class="w-float f1" aria-hidden="true">☁️</span><span class="w-float f2" aria-hidden="true">✨</span>
+      <span class="w-float f3" aria-hidden="true">☁️</span><span class="w-float f4" aria-hidden="true">🌈</span>
+      <span class="w-float f5" aria-hidden="true">⭐</span><span class="w-float f6" aria-hidden="true">💖</span>
+      <div class="welcome-castle" aria-hidden="true">🏰</div>
+      <h1 id="welcome-title">Welcome to Nia's Learning Villa!</h1>
+      <p class="welcome-sub">Learn, play, and earn stars! Tap a door to go in.</p>
+      <!-- Emoji doors: tap one and it whooshes you to that page (fun.js) -->
+      <div class="door-row">
+        <a class="fly-link wiggle" href="learn.html" data-say="Let's learn!">🦄<small>Learn</small></a>
+        <a class="fly-link wiggle" href="abc.html" data-say="A B C!">🔤<small>ABCs</small></a>
+        <a class="fly-link wiggle" href="play.html" data-say="Let's play!">🎨<small>Play</small></a>
+        <a class="fly-link wiggle" href="games.html" data-say="Game time!">🎮<small>Games</small></a>
+        <a class="fly-link wiggle" href="break.html" data-say="Break time!">📺<small>Break</small></a>
+        <a class="fly-link wiggle" href="rewards.html" data-say="Prizes!">👑<small>Prizes</small></a>
+      </div>
+      <a class="peek-arrow" href="#bday-banner" data-say="Let's count to Nia's birthday!">🎂 Birthday countdown below! <span>⬇️</span></a>
+    </section>
+
+    <!-- ===== Birthday party banner (birthday.js fills in the numbers) ===== -->
+    <section class="bday-banner" id="bday-banner">
+      <span class="bday-balloon b1">🎈</span><span class="bday-balloon b2">🎈</span>
+      <span class="bday-balloon b3">🎈</span><span class="bday-balloon b4">🎈</span>
+      <h2 class="bday-title">🎉 Nia's Birthday Countdown 🎉</h2>
+      <div class="bday-grid">
+        <button class="bday-cake" id="bday-cake" aria-label="Tap the cake to sing Happy Birthday">
+          <span class="candles" id="bday-candles"></span>
+          <span class="tier top"></span>
+          <span class="tier bottom"></span>
+          <span class="plate"></span>
+          <small>Tap the cake! 🎵</small>
+        </button>
+
+        <div class="bday-count">
+          <div class="bday-tiles" id="bday-tiles" aria-live="polite"></div>
+          <p class="bday-label" id="bday-label">sleeps 😴 until Nia's birthday!</p>
+          <div class="bday-track" aria-hidden="true">
+            <div class="bday-fill" id="bday-fill"></div>
+            <span class="bday-runner" id="bday-runner">🦄</span>
+            <span class="bday-goal">🎂</span>
+          </div>
+          <p class="bday-date" id="bday-date"></p>
+        </div>
+
+        <div class="bday-age">
+          <div class="bday-age-num" id="bday-age-num">4</div>
+          <button class="btn bday-age-btn" id="bday-age-btn">✋ I'm 4!</button>
+        </div>
+      </div>
+      <div class="bday-pop hidden" id="bday-pop" role="dialog" aria-live="polite">
+        <div class="bday-pop-now"></div>
+        <div class="bday-pop-arrow">⬇️</div>
+        <div class="bday-pop-next"></div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <h2>✨ Learn how websites work, one star at a time!</h2>
+      <p>This site teaches the building blocks of a web page, explained so simply that a 4-year-old princess could follow along.
+         Finish a lesson, earn stars, and trade them for real rewards.</p>
+      <a class="btn" href="learn.html">Start learning ✨</a>
+      <a class="btn purple" href="rewards.html">See rewards 🎟️</a>
+      <a class="btn blue" href="break.html">Take a break 📺</a>
+    </section>
+
+    <h2>💜 Pick a lesson</h2>
+    <div class="grid">
+      <!-- Each card is the same "box" reused (one component) -->
+      <a class="card" data-lesson="tags" href="learn.html#tags" style="text-decoration:none;color:inherit">
+        <div class="big">🏷️</div>
+        <h3>Tags are like lunchboxes</h3>
+        <p>Every tag opens and closes. (HTML-1)</p>
+      </a>
+      <a class="card" data-lesson="headbody" href="learn.html#headbody" style="text-decoration:none;color:inherit">
+        <div class="big">🧠</div>
+        <h3>Head vs. Body</h3>
+        <p>Thinking stuff vs. showing stuff. (HTML-1)</p>
+      </a>
+      <a class="card" data-lesson="images" href="learn.html#images" style="text-decoration:none;color:inherit">
+        <div class="big">🖼️</div>
+        <h3>Pictures need words</h3>
+        <p>The &lt;img&gt; tag and alt text. (HTML-2)</p>
+      </a>
+      <a class="card" data-lesson="links" href="learn.html#links" style="text-decoration:none;color:inherit">
+        <div class="big">🔗</div>
+        <h3>Links are magic doors</h3>
+        <p>How one page finds another. (HTML-3)</p>
+      </a>
+      <a class="card" data-lesson="stylesheet" href="learn.html#stylesheet" style="text-decoration:none;color:inherit">
+        <div class="big">🎨</div>
+        <h3>One closet of outfits</h3>
+        <p>One stylesheet dresses every page. (HTML-3)</p>
+      </a>
+      <a class="card" data-lesson="abc-all" href="abc.html" style="text-decoration:none;color:inherit">
+        <div class="big">🔤</div>
+        <h3>Nia's ABCs</h3>
+        <p>Tap, listen, and find letters.</p>
+      </a>
+      <a class="card" href="play.html" style="text-decoration:none;color:inherit">
+        <div class="big">🦄</div>
+        <h3>Play Studio</h3>
+        <p>Dress up a unicorn and draw with sparkles. (Bonus)</p>
+      </a>
+      <a class="card" href="break.html" style="text-decoration:none;color:inherit">
+        <div class="big">📺</div>
+        <h3>Break Time</h3>
+        <p>Unicorn facts, fashion tips, calm breathing, and star-unlocked videos. (Bonus)</p>
+      </a>
+      <a class="card" href="games.html" style="text-decoration:none;color:inherit">
+        <div class="big">🎮</div>
+        <h3>Game Room 🔒</h3>
+        <p>Memory, balloons, and colors. Grown-up PIN. (Bonus)</p>
+      </a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>⭐ How stars work</h3>
+        <p>Finish a lesson to earn stars. Your stars are saved in <em>this browser</em> (that's called <code>localStorage</code>), so they're still here tomorrow on this device.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Birthday sticky note: script.js shows it on August 6 -->
+  <div class="sticky" id="birthday-note" aria-live="polite">
+    <button aria-label="Close note">✖</button>
+    <div class="msg"></div>
+  </div>
+
+  <footer>
+    Made with 💖 for Nia · <a href="index.html">BMIS 235 HTML-4 project page</a> ·
+    <button id="preview-bday">preview birthday note</button>
+  </footer>
+
+  <script src="script.js"></script>
+  <script src="fun.js"></script>
+  <script src="voice.js"></script>
+  <script src="birthday.js"></script>
+  <script>
+    // "Birthday countdown below!" glides down to the party and says so
+    document.querySelector(".peek-arrow").addEventListener("click", e => {
+      e.preventDefault();
+      document.getElementById("bday-banner").scrollIntoView({ behavior: "smooth", block: "start" });
+      say(e.currentTarget.dataset.say);
+    });
+  </script>
+</body>
+</html>

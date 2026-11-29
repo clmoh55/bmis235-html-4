@@ -45,7 +45,7 @@ What confused them: _..._
 What I fixed: _..._
 
 ## Files
-- `index.html` home (welcome at the top in `welcome.css`) · `break.html` Break Time · `learn.html` HTML lessons · `abc.html` ABC games · `rewards.html` reward shop
+- `index.html` project home (problem, tools, did it work) in `project.css` · `villa.html` Nia's home (welcome at the top in `welcome.css`) · `break.html` Break Time · `learn.html` HTML lessons · `abc.html` ABC games · `rewards.html` reward shop
 - `styles.css` one stylesheet for every page
 - `fun.css` / `fun.js` bonus animations, games, and play page
 - `games.html` · `play.html` bonus pages
