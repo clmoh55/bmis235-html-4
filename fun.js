@@ -400,6 +400,8 @@ function setupDressUp() {
     chime();
   });
   document.getElementById("show-off").addEventListener("click", () => {
+    // unicorn-show.js opens the flying Unicorn Show; fall back to confetti if it's missing
+    if (typeof openUnicornShow === "function") return openUnicornShow();
     celebrate();
     say("Your unicorn looks beautiful!");
   });

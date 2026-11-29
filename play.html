@@ -8,6 +8,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="fun.css">
+  <link rel="stylesheet" href="unicorn-show.css">
 </head>
 <body>
   <header class="site-header">
@@ -33,6 +34,13 @@
         <div class="stage" id="stage">
           <div style="position:relative">
             <svg viewBox="0 0 300 260" role="img" aria-label="A unicorn you can dress up">
+              <defs>
+                <linearGradient id="wing-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ffe3f1"/><stop offset=".5" stop-color="#efe4ff"/><stop offset="1" stop-color="#dff6ff"/>
+                </linearGradient>
+              </defs>
+              <!-- far wing (hidden until the Wings button is tapped) -->
+              <g class="wings hidden"><path class="wing far-wing" fill="url(#wing-grad)" stroke="#3d2c5c" stroke-width="2.5" opacity=".75" d="M168 112 C 150 50, 120 26, 92 36 C 110 46, 104 58, 120 66 C 104 72, 112 84, 128 88 C 116 96, 132 106, 150 112 Z"/></g>
               <!-- tail -->
               <path class="mane-part" fill="#9b5de5" d="M68 128 C 20 112, 10 180, 42 200 C 34 170, 48 150, 74 146 Z"/>
               <!-- legs -->
@@ -41,12 +49,15 @@
               <rect class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" x="168" y="164" width="20" height="60" rx="9"/>
               <rect class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" x="196" y="160" width="20" height="62" rx="9"/>
               <!-- hooves -->
-              <rect fill="#ff6fb5" x="92" y="212" width="20" height="12" rx="4"/>
-              <rect fill="#ff6fb5" x="122" y="214" width="20" height="12" rx="4"/>
-              <rect fill="#ff6fb5" x="168" y="214" width="20" height="12" rx="4"/>
-              <rect fill="#ff6fb5" x="196" y="212" width="20" height="12" rx="4"/>
+              <rect class="hoof-part" fill="#ff6fb5" x="92" y="212" width="20" height="12" rx="4"/>
+              <rect class="hoof-part" fill="#ff6fb5" x="122" y="214" width="20" height="12" rx="4"/>
+              <rect class="hoof-part" fill="#ff6fb5" x="168" y="214" width="20" height="12" rx="4"/>
+              <rect class="hoof-part" fill="#ff6fb5" x="196" y="212" width="20" height="12" rx="4"/>
               <!-- body and neck -->
               <ellipse class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" cx="150" cy="145" rx="86" ry="50"/>
+              <!-- near wing -->
+              <g class="wings hidden"><path class="wing near-wing" fill="url(#wing-grad)" stroke="#3d2c5c" stroke-width="3" d="M150 118 C 130 52, 96 24, 62 34 C 84 46, 76 60, 96 70 C 76 78, 88 92, 108 96 C 92 106, 112 118, 134 122 Z"/>
+                <path d="M118 66 C 104 60, 94 56, 84 52 M122 86 C 110 82, 100 80, 92 78" stroke="#ff6fb5" stroke-width="2" fill="none" opacity=".7"/></g>
               <path class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" d="M192 118 L222 56 L252 72 L232 142 Z"/>
               <!-- head -->
               <ellipse class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" cx="245" cy="70" rx="33" ry="25"/>
@@ -54,7 +65,7 @@
               <!-- ear -->
               <path class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" d="M226 52 L232 28 L244 50 Z"/>
               <!-- horn -->
-              <path fill="#ffd93d" stroke="#3d2c5c" stroke-width="3" d="M240 48 L252 46 L238 4 Z"/>
+              <path class="horn-part" fill="#ffd93d" stroke="#3d2c5c" stroke-width="3" d="M240 48 L252 46 L238 4 Z"/>
               <path d="M242 36 L249 34 M241 24 L246 23" stroke="#3d2c5c" stroke-width="2"/>
               <!-- mane -->
               <circle class="mane-part" fill="#ff6fb5" cx="222" cy="50" r="15"/>
@@ -76,6 +87,14 @@
             <div class="accessory hidden" id="acc-flower"  style="left:12%;top:60%;transform:translate(-50%,-50%)">🌸</div>
             <div class="accessory hidden" id="acc-purse"   style="left:48%;top:56%;transform:translate(-50%,-50%)">👛</div>
             <div class="accessory hidden" id="acc-heart"   style="left:94%;top:8%;transform:translate(-50%,-50%);font-size:2.2rem">💖</div>
+            <div class="accessory hidden" id="acc-headphones" style="left:80%;top:19%;transform:translate(-50%,-50%);font-size:2.6rem">🎧</div>
+            <div class="accessory hidden" id="acc-mic"     style="left:97%;top:45%;transform:translate(-50%,-50%) rotate(20deg);font-size:2.2rem">🎤</div>
+            <div class="accessory hidden" id="acc-necklace" style="left:73%;top:47%;transform:translate(-50%,-50%);font-size:2rem">💎</div>
+            <div class="accessory hidden" id="acc-butterfly" style="left:42%;top:34%;transform:translate(-50%,-50%);font-size:2.2rem">🦋</div>
+            <div class="accessory hidden" id="acc-wand"    style="left:90%;top:70%;transform:translate(-50%,-50%) rotate(-20deg);font-size:2.4rem">🪄</div>
+            <div class="accessory hidden" id="acc-lollipop" style="left:30%;top:52%;transform:translate(-50%,-50%);font-size:2.2rem">🍭</div>
+            <div class="accessory hidden" id="acc-balloon" style="left:22%;top:12%;transform:translate(-50%,-50%);font-size:2.6rem">🎈</div>
+            <div class="accessory hidden" id="acc-stars"   style="left:55%;top:14%;transform:translate(-50%,-50%);font-size:2rem">🌟</div>
           </div>
         </div>
 
@@ -97,6 +116,24 @@
             <button class="swatch" style="background:#ffd93d" data-mane="#ffd93d" aria-label="yellow"></button>
             <button class="btn yellow" id="rainbow-mane">🌈 Rainbow!</button>
           </div>
+          <h3>Horn color</h3>
+          <div class="swatches">
+            <button class="swatch" style="background:#ffd93d" data-horn="#ffd93d" aria-label="gold"></button>
+            <button class="swatch" style="background:#d9dde8" data-horn="#d9dde8" aria-label="silver"></button>
+            <button class="swatch" style="background:#ff6fb5" data-horn="#ff6fb5" aria-label="pink"></button>
+            <button class="swatch" style="background:#9b5de5" data-horn="#9b5de5" aria-label="purple"></button>
+            <button class="swatch" style="background:#4cc9f0" data-horn="#4cc9f0" aria-label="blue"></button>
+            <button class="swatch" style="background:#ffffff" data-horn="#ffffff" aria-label="white"></button>
+          </div>
+          <h3>Hoof color</h3>
+          <div class="swatches">
+            <button class="swatch" style="background:#ffd93d" data-hoof="#ffd93d" aria-label="gold"></button>
+            <button class="swatch" style="background:#d9dde8" data-hoof="#d9dde8" aria-label="silver"></button>
+            <button class="swatch" style="background:#ff6fb5" data-hoof="#ff6fb5" aria-label="pink"></button>
+            <button class="swatch" style="background:#9b5de5" data-hoof="#9b5de5" aria-label="purple"></button>
+            <button class="swatch" style="background:#4cc9f0" data-hoof="#4cc9f0" aria-label="blue"></button>
+            <button class="swatch" style="background:#ffffff" data-hoof="#ffffff" aria-label="white"></button>
+          </div>
           <h3>Fashion &amp; sparkle</h3>
           <div class="choices">
             <button class="btn ghost toggle" data-acc="acc-crown">👑 Crown</button>
@@ -106,6 +143,16 @@
             <button class="btn ghost toggle" data-acc="acc-flower">🌸 Flower</button>
             <button class="btn ghost toggle" data-acc="acc-purse">👛 Purse</button>
             <button class="btn ghost toggle" data-acc="acc-heart">💖 Heart</button>
+            <button class="btn ghost toggle" data-acc="acc-headphones">🎧 K-pop headphones</button>
+            <button class="btn ghost toggle" data-acc="acc-mic">🎤 Microphone</button>
+            <button class="btn ghost toggle" data-acc="acc-necklace">💎 Necklace</button>
+            <button class="btn ghost toggle" data-acc="acc-butterfly">🦋 Butterfly</button>
+            <button class="btn ghost toggle" data-acc="acc-wand">🪄 Magic wand</button>
+            <button class="btn ghost toggle" data-acc="acc-lollipop">🍭 Lollipop</button>
+            <button class="btn ghost toggle" data-acc="acc-balloon">🎈 Balloon</button>
+            <button class="btn ghost toggle" data-acc="acc-stars">🌟 Star</button>
+            <button class="btn ghost toggle" id="toggle-wings">🪽 Wings</button>
+            <button class="btn ghost toggle" id="toggle-glow">✨ Glow</button>
           </div>
           <h3>Where is she?</h3>
           <div class="choices">
@@ -113,8 +160,15 @@
             <button class="btn ghost" data-bg="linear-gradient(180deg,#4cc9f0,#ffe3f1)">☁️ Sky</button>
             <button class="btn ghost" data-bg="linear-gradient(180deg,#3d2c5c,#9b5de5)">🌙 Night</button>
             <button class="btn ghost" data-bg="linear-gradient(135deg,#ff6fb5,#ffd93d,#4cc9f0,#9b5de5)">🌈 Rainbow</button>
+            <button class="btn ghost" data-bg="linear-gradient(180deg,#ffb3d9,#efe4ff 60%,#c9f2c7)">🏰 Castle</button>
+            <button class="btn ghost" data-bg="linear-gradient(180deg,#7fd8ff,#bff0ff 55%,#ffe6a8 56%,#ffd98a)">🏖️ Beach</button>
+            <button class="btn ghost" data-bg="repeating-linear-gradient(45deg,#ffe3f1 0 22px,#fff6c7 22px 44px,#dff6ff 44px 66px)">🍭 Candy land</button>
+            <button class="btn ghost" data-bg="radial-gradient(circle at 30% 30%,#ffffff 0 2px,transparent 3px) 0 0/40px 40px,radial-gradient(circle at 70% 60%,#ffd93d 0 2px,transparent 3px) 0 0/55px 55px,linear-gradient(180deg,#1d1440,#3d2c5c)">✨ Starry sky</button>
           </div>
-          <p><button class="btn" id="show-off">✨ Show off my unicorn!</button></p>
+          <p>
+            <button class="btn yellow" id="surprise-me">🎲 Surprise me!</button>
+            <button class="btn" id="show-off">✨ Show off my unicorn!</button>
+          </p>
         </div>
       </div>
     </section>
@@ -152,5 +206,6 @@
   <footer>Made with 💖 for Nia · BMIS 235 HTML-4 (bonus page)</footer>
   <script src="script.js"></script>
   <script src="fun.js"></script>
+  <script src="unicorn-show.js"></script>
 </body>
 </html>
