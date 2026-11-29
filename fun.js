@@ -533,6 +533,20 @@ function todaysNote() {
   const dayNumber = Math.floor(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 86400000);
   return DAILY_NOTES[dayNumber % DAILY_NOTES.length];
 }
+/* Play Daddy's recorded voice for a note (audio/note-0.mp3 ... note-30.mp3).
+   Falls back to the browser voice if a clip is missing. */
+const noteVoice = new Audio();
+function readNoteAloud(clip, fallbackText) {
+  if (isMuted()) return;
+  noteVoice.pause();
+  noteVoice.src = "audio/" + clip + ".mp3";
+  noteVoice.currentTime = 0;
+  noteVoice.play().catch(() => say(fallbackText));
+}
+function readTodaysNote() {
+  const text = todaysNote();
+  readNoteAloud("note-" + DAILY_NOTES.indexOf(text), text.replace(/[^\w\s!',.?]/g, "") + " Love, Daddy");
+}
 function setupDailyNote() {
   const box = document.createElement("div");
   box.className = "love-note";
@@ -564,13 +578,27 @@ function setupDailyNote() {
   box.querySelector(".love-unicorn").addEventListener("click", () => {
     if (box.classList.contains("open")) { close(); return; }
     open();
-    say(todaysNote().replace(/[^\w\s!',.?]/g, "") + " Love, Daddy");
+    readTodaysNote();
   });
   box.querySelector(".love-close").addEventListener("click", e => { e.stopPropagation(); close(); boop(); });
-  paper.addEventListener("click", () => {        // tap the note to hear it again
+  paper.addEventListener("click", () => {        // tap the note to hear Daddy read it
     hearts();
-    say(todaysNote().replace(/[^\w\s!',.?]/g, "") + " Love, Daddy");
+    readTodaysNote();
   });
+  box.querySelector(".love-close").addEventListener("click", () => noteVoice.pause());
+
+  // Birthday sticky note: tap it to hear it read out loud too
+  const bdayNote = document.getElementById("birthday-note");
+  if (bdayNote) {
+    bdayNote.style.cursor = "pointer";
+    bdayNote.title = "Tap to hear it!";
+    bdayNote.addEventListener("click", e => {
+      if (e.target.closest("button")) { noteVoice.pause(); return; }   // the ✖ just closes it
+      const now = new Date();
+      const age = now.getFullYear() - BIRTH_YEAR;
+      readNoteAloud("bday-note-" + age, "Happy Birthday, " + KID_NAME + "! You are " + age + " today! Love, Daddy");
+    });
+  }
 
   // Pop open by itself on the Home page (not on her birthday; the birthday note shows then)
   const t = new Date();
