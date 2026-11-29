@@ -483,3 +483,310 @@ document.addEventListener("DOMContentLoaded", () => {
   setupDressUp();
   setupDrawPad();
 });
+
+/* ===========================================================
+   MORE FUN (bonus): daily love note, pop-able bubbles,
+   peekaboo friends, wishing stars, surprise gift, dance party,
+   bouncy titles, and a talking star counter.
+   None of this gives stars, so the reward system stays fair.
+   =========================================================== */
+
+/* ---------- Daily love note from Daddy (a new one every day) ---------- */
+const DAILY_NOTES = [
+  "Good morning, Nia! 🌞 I love you to the moon and back!",
+  "Nia, you are my sunshine! ☀️ I hope your day is sparkly!",
+  "I'm so proud of you, Nia! 💖 You are so smart!",
+  "Hi Nia! 🦄 The unicorn says Daddy loves you SO much!",
+  "You are brave, kind, and super fun, Nia! 🌈",
+  "I hope you have the BEST day, princess! 👑",
+  "Nia, you make my heart so happy! 💕",
+  "Big hugs and kisses, Nia! 🤗 I love you!",
+  "You can do hard things, Nia! ⭐ I believe in you!",
+  "I hope you laugh a lot today, Nia! 😄",
+  "Nia, you are one of a kind! 🦋 Love you always!",
+  "Sending you a giant rainbow hug, Nia! 🌈🤗",
+  "You are a super star, Nia! ⭐ Keep shining!",
+  "I love you more than all the stars in the sky! ✨",
+  "Be kind and have fun today, Nia! 🌸",
+  "Nia, I'm thinking about you! 💭💖",
+  "You are so loved, Nia! 💜 Always and forever!",
+  "Hope your day is as sweet as a cupcake! 🧁",
+  "Nia, you are my favorite girl in the whole world! 🌎💖",
+  "Try something new today, Nia! You've got this! 💪",
+  "I love your big smile, Nia! 😊",
+  "Dance, sing, and play today, Nia! 💃🎶",
+  "You are beautiful inside and out, Nia! 🌷",
+  "Daddy loves you bigger than the ocean! 🌊💙",
+  "Hi sweetie! 🦄 I hope today is magical!",
+  "You make every day better, Nia! 🌟",
+  "Nia, you are so creative! 🎨 Make something pretty today!",
+  "I love you, I love you, I love you! 💖💖💖",
+  "Every day with you is my favorite day, Nia! 🎀",
+  "Have a sparkly, giggly, happy day, Nia! ✨😆",
+  "Remember: Daddy is always on your team! 🏆💖"
+];
+function todaysNote() {
+  const now = new Date();
+  // count days so the note changes every morning
+  const dayNumber = Math.floor(new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime() / 86400000);
+  return DAILY_NOTES[dayNumber % DAILY_NOTES.length];
+}
+function setupDailyNote() {
+  const box = document.createElement("div");
+  box.className = "love-note";
+  box.innerHTML =
+    '<div class="love-paper" role="button" tabindex="0" aria-label="Read Daddy\'s note">' +
+      '<button class="love-close" aria-label="Close note">✖</button>' +
+      '<div class="love-msg"></div>' +
+      '<div class="love-sign">Love, Daddy 💖</div>' +
+    "</div>" +
+    '<button class="love-unicorn" aria-label="Open Daddy\'s note">🦄<span class="love-envelope">💌</span></button>';
+  document.body.appendChild(box);
+  box.querySelector(".love-msg").textContent = todaysNote();
+
+  const paper = box.querySelector(".love-paper");
+  const hearts = () => {
+    for (let i = 0; i < 5; i++) {
+      const h = document.createElement("div");
+      h.className = "love-heart";
+      h.textContent = ["💖", "💕", "💗", "💜"][i % 4];
+      h.style.left = (20 + Math.random() * 60) + "%";
+      h.style.animationDelay = (i * 0.2) + "s";
+      paper.appendChild(h);
+      setTimeout(() => h.remove(), 2200);
+    }
+  };
+  const open = () => { box.classList.add("open"); hearts(); chime(); };
+  const close = () => box.classList.remove("open");
+
+  box.querySelector(".love-unicorn").addEventListener("click", () => {
+    if (box.classList.contains("open")) { close(); return; }
+    open();
+    say(todaysNote().replace(/[^\w\s!',.?]/g, "") + " Love, Daddy");
+  });
+  box.querySelector(".love-close").addEventListener("click", e => { e.stopPropagation(); close(); boop(); });
+  paper.addEventListener("click", () => {        // tap the note to hear it again
+    hearts();
+    say(todaysNote().replace(/[^\w\s!',.?]/g, "") + " Love, Daddy");
+  });
+
+  // Pop open by itself on the Home page (not on her birthday; the birthday note shows then)
+  const t = new Date();
+  const isBday = t.getMonth() + 1 === BIRTHDAY_MONTH && t.getDate() === BIRTHDAY_DAY;
+  if (document.getElementById("birthday-note") && !isBday) setTimeout(open, 1600);
+}
+
+/* ---------- Only float things on the calm pages (not over games or drawing) ---------- */
+function calmPage() {
+  return !document.querySelector("canvas, #lock-box, #game-box");
+}
+function friendBurst(x, y, bits) {
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement("div");
+    s.className = "sparkle big-sparkle";
+    s.textContent = bits[i % bits.length];
+    s.style.left = (x - 14) + "px";
+    s.style.top = (y - 14) + "px";
+    const a = (Math.PI * 2 * i) / 8;
+    s.style.setProperty("--dx", Math.cos(a) * 80 + "px");
+    s.style.setProperty("--dy", Math.sin(a) * 80 + "px");
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 750);
+  }
+}
+
+/* ---------- Bubbles with friends inside: tap to pop! ---------- */
+const BUBBLE_FRIENDS = [
+  ["🦄", "Unicorn!"], ["🐰", "Bunny!"], ["🐱", "Kitty says meow!"], ["🐶", "Puppy says woof woof!"],
+  ["🦋", "Butterfly!"], ["🌸", "Flower!"], ["🐼", "Panda!"], ["🍓", "Strawberry! Yum!"],
+  ["🧁", "Cupcake!"], ["🍭", "Lollipop!"], ["🐠", "Fishy!"], ["🐥", "Peep peep, baby chick!"],
+  ["👑", "A crown for a princess!"], ["🎀", "Pretty bow!"], ["🐸", "Ribbit, froggy!"], ["🌈", "Rainbow!"]
+];
+function spawnBubble() {
+  if (document.hidden || document.querySelectorAll(".bubble").length >= 3) return;
+  const [face, words] = BUBBLE_FRIENDS[Math.floor(Math.random() * BUBBLE_FRIENDS.length)];
+  const b = document.createElement("button");
+  b.className = "bubble";
+  b.setAttribute("aria-label", "Pop the bubble");
+  b.textContent = face;
+  b.style.left = (6 + Math.random() * 80) + "vw";
+  b.style.animationDuration = (9 + Math.random() * 4) + "s";
+  b.addEventListener("click", e => {
+    popSound();
+    friendBurst(e.clientX, e.clientY, ["💖", "✨", face, "💜"]);
+    say(words);
+    b.remove();
+  });
+  b.addEventListener("animationend", () => b.remove());
+  document.body.appendChild(b);
+}
+
+/* ---------- Peekaboo! A friend peeks in from the side ---------- */
+function peekaboo() {
+  if (document.hidden || document.querySelector(".peeker")) return;
+  const friends = ["🐰", "🐱", "🦄", "🐶", "🐼", "🐵", "🦊", "🐨"];
+  const p = document.createElement("button");
+  const side = Math.random() < .5 ? "left" : "right";
+  p.className = "peeker " + side;
+  p.setAttribute("aria-label", "Peekaboo friend");
+  p.textContent = friends[Math.floor(Math.random() * friends.length)];
+  p.style.top = (25 + Math.random() * 50) + "vh";
+  p.addEventListener("click", e => {
+    tone(660, 0, .12); tone(880, .12, .12); tone(1100, .24, .2);   // giggle
+    say("Peekaboo! I see you, " + KID_NAME + "!");
+    friendBurst(e.clientX, e.clientY, ["💕", "✨", "⭐"]);
+    p.classList.add("found");
+    setTimeout(() => p.remove(), 700);
+  });
+  document.body.appendChild(p);
+  setTimeout(() => { if (p.isConnected && !p.classList.contains("found")) { p.classList.add("hide"); setTimeout(() => p.remove(), 600); } }, 5000);
+}
+
+/* ---------- Wishing star: catch it and make a wish ---------- */
+function wishingStar() {
+  if (document.hidden || document.querySelector(".wish-star")) return;
+  const s = document.createElement("button");
+  s.className = "wish-star";
+  s.setAttribute("aria-label", "Catch the wishing star");
+  s.innerHTML = '<span>🌠</span>';
+  s.style.top = (8 + Math.random() * 25) + "vh";
+  s.addEventListener("click", e => {
+    chime();
+    friendBurst(e.clientX, e.clientY, ["⭐", "🌈", "✨", "💫"]);
+    bigWords("You caught a wish! 🌠");
+    say("You caught a wishing star! Close your eyes and make a wish, " + KID_NAME + "!");
+    s.remove();
+  });
+  s.addEventListener("animationend", () => s.remove());
+  document.body.appendChild(s);
+}
+
+function bigWords(text) {
+  const pop = document.createElement("div");
+  pop.className = "great-job";
+  pop.textContent = text;
+  document.body.appendChild(pop);
+  setTimeout(() => pop.remove(), 1900);
+}
+
+/* ---------- Rain of anything (hearts, crowns, ...) ---------- */
+function rain(bits, count) {
+  for (let i = 0; i < (count || 22); i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.textContent = bits[Math.floor(Math.random() * bits.length)];
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDelay = Math.random() * 0.8 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+
+/* ---------- Surprise gift: a different surprise every tap ---------- */
+const JOKES = [
+  ["What do you call a sleeping dinosaur?", "A dino-snore!"],
+  ["Why did the cookie go to the doctor?", "It felt crummy!"],
+  ["What do unicorns call their dad?", "Pop-corn!"],
+  ["What do you call a bear with no teeth?", "A gummy bear!"],
+  ["Why do bees have sticky hair?", "Because they use honey combs!"],
+  ["What do you call a cow that eats grass?", "A lawn moo-er!"],
+  ["What is a cat's favorite color?", "Purr-ple!"]
+];
+function surprise() {
+  const pick = Math.floor(Math.random() * 7);
+  if (pick === 0) {
+    const [q, a] = JOKES[Math.floor(Math.random() * JOKES.length)];
+    bigWords("😆 Joke time!");
+    say(q + " ... " + a);
+  } else if (pick === 1) {
+    rain(["💖", "💕", "💗", "💜", "❤️"], 30); say("It's raining hearts!");
+  } else if (pick === 2) {
+    rain(["👑", "💎", "✨"], 20); say("Princess " + KID_NAME + ", you are royalty!");
+  } else if (pick === 3) {
+    const r = document.createElement("div"); r.className = "rainbow-sweep"; document.body.appendChild(r);
+    setTimeout(() => r.remove(), 2600); say("Whoa! A giant rainbow!");
+  } else if (pick === 4) {
+    for (let i = 0; i < 3; i++) setTimeout(() => parade(true), i * 500); say("Here comes the parade!");
+  } else if (pick === 5) {
+    const sounds = [["🐮", "The cow says moo!"], ["🐷", "The piggy says oink oink!"], ["🦆", "The duck says quack quack!"], ["🐑", "The sheep says baa!"], ["🦁", "The lion says ROAR!"]];
+    const [face, words] = sounds[Math.floor(Math.random() * sounds.length)];
+    bigWords(face); say(words);
+  } else {
+    rain(["🍦", "🧁", "🍭", "🍩", "🍓"], 22); say("Yummy treats everywhere!");
+  }
+}
+
+/* ---------- Dance party! ---------- */
+let dancing = false;
+function danceParty() {
+  if (dancing) return;
+  dancing = true;
+  document.body.classList.add("disco");
+  say("Dance party!");
+  // a bouncy little tune (respects the sound button)
+  const tune = [523, 659, 784, 659, 523, 659, 784, 1047, 880, 784, 659, 784, 523, 659, 523, 392];
+  tune.forEach((f, i) => tone(f, .5 + i * .28, .22, "square"));
+  const notes = setInterval(() => rain(["🎵", "🎶", "💃", "🪩", "✨"], 4), 600);
+  setTimeout(() => { clearInterval(notes); document.body.classList.remove("disco"); dancing = false; }, 6000);
+}
+
+/* ---------- The fun buttons on the side ---------- */
+function addFunDock() {
+  const dock = document.createElement("div");
+  dock.className = "fun-dock";
+  dock.innerHTML =
+    '<button class="dock-btn gift" aria-label="Surprise gift">🎁</button>' +
+    '<button class="dock-btn" aria-label="Dance party">💃</button>';
+  document.body.appendChild(dock);
+  const [gift, dance] = dock.querySelectorAll("button");
+  gift.addEventListener("click", () => { gift.classList.remove("shake"); void gift.offsetWidth; gift.classList.add("shake"); surprise(); });
+  dance.addEventListener("click", danceParty);
+}
+
+/* ---------- Tap a page title: letters jump and it reads it out loud ---------- */
+function bouncyTitle() {
+  const h1 = document.querySelector("main h1");
+  if (!h1 || h1.children.length) return;
+  const text = h1.textContent;
+  h1.textContent = "";
+  Array.from(text).forEach((ch, i) => {
+    const s = document.createElement("span");
+    s.className = "jump-letter";
+    s.textContent = ch;
+    s.style.setProperty("--i", i);
+    h1.appendChild(s);
+  });
+  h1.style.cursor = "pointer";
+  h1.addEventListener("click", () => {
+    h1.classList.remove("jumping"); void h1.offsetWidth; h1.classList.add("jumping");
+    say(text.replace(/[^\w\s!',.?]/g, ""));
+  });
+}
+
+/* ---------- Tap the star counter: stars spin and it says how many ---------- */
+function talkingStars() {
+  const c = document.querySelector(".star-counter");
+  if (!c) return;
+  c.style.cursor = "pointer";
+  c.addEventListener("click", e => {
+    const n = currentStars();
+    friendBurst(e.clientX, e.clientY, ["⭐", "🌟", "✨"]);
+    c.classList.remove("spin"); void c.offsetWidth; c.classList.add("spin");
+    say("You have " + n + (n === 1 ? " star!" : " stars!") + " Way to go!");
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  setupDailyNote();
+  addFunDock();
+  bouncyTitle();
+  talkingStars();
+  if (calmPage()) {
+    setTimeout(spawnBubble, 2500);
+    setInterval(spawnBubble, 6000);
+    setInterval(peekaboo, 25000);
+    setTimeout(peekaboo, 12000);
+    setInterval(wishingStar, 50000);
+    setTimeout(wishingStar, 20000);
+  }
+});
