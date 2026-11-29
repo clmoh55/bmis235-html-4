@@ -74,13 +74,19 @@ function say(text) {
 }
 
 /* ---------- Birthday sticky note (shows on Aug 6) ---------- */
+/* The age she turns on her next birthday (or today, if today is the day) */
+function birthdayAge() {
+  const t = new Date();
+  const passed = t.getMonth() + 1 > BIRTHDAY_MONTH || (t.getMonth() + 1 === BIRTHDAY_MONTH && t.getDate() > BIRTHDAY_DAY);
+  return t.getFullYear() - BIRTH_YEAR + (passed ? 1 : 0);
+}
 function showBirthdayNote(force) {
   const note = document.getElementById("birthday-note");
   if (!note) return;
   const today = new Date();
   const isBirthday = today.getMonth() + 1 === BIRTHDAY_MONTH && today.getDate() === BIRTHDAY_DAY;
   if (isBirthday || force) {
-    const age = today.getFullYear() - BIRTH_YEAR;
+    const age = birthdayAge();
     note.querySelector(".msg").innerHTML =
       "🎂 Happy Birthday, " + KID_NAME + "!<br>You are " + age + " today! 🦄💖<br>Love, Daddy";
     note.classList.add("show");

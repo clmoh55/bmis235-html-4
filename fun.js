@@ -594,8 +594,7 @@ function setupDailyNote() {
     bdayNote.title = "Tap to hear it!";
     bdayNote.addEventListener("click", e => {
       if (e.target.closest("button")) { noteVoice.pause(); return; }   // the ✖ just closes it
-      const now = new Date();
-      const age = now.getFullYear() - BIRTH_YEAR;
+      const age = birthdayAge();
       readNoteAloud("bday-note-" + age, "Happy Birthday, " + KID_NAME + "! You are " + age + " today! Love, Daddy");
     });
   }
