@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What's It Called? · BMIS 235 HTML-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="tools.css">
+</head>
+<body class="project">
+  <header class="proj-header">
+    <div class="proj-id">BMIS 235 · HTML-4 · Tool 2 <span>What's It Called?</span></div>
+    <nav class="tool-nav" aria-label="Project pages">
+      <a href="terms.html">← Tool 1: Term Trainer</a>
+      <a href="index.html">Project home</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="proj-box">
+      <h1>What's It Called? 🔎</h1>
+      <p class="tool-lead">I already know a lot of this from work. I just don't always know the name.
+        Read a real situation, pick the right term, then see the textbook definition and why it fits.</p>
+      <div class="tool-row">
+        <span class="row-label">Chapters:</span>
+        <div class="chips" id="chapter-chips"></div>
+      </div>
+      <div class="tool-row">
+        <span class="row-label">Round:</span>
+        <div class="seg" id="len-seg">
+          <button data-len="10" class="on">10</button>
+          <button data-len="20">20</button>
+          <button data-len="0">All</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-box" id="play-box">
+      <div class="deck-top"><span id="sc-count"></span><span id="sc-score"></span></div>
+      <p class="scenario" id="sc-text"></p>
+      <p class="sc-ask">What's it called?</p>
+      <div class="quiz-opts" id="sc-opts"></div>
+      <p class="quiz-feedback" id="sc-feedback"></p>
+      <p style="text-align:right"><button class="btn" id="sc-next" disabled>Next →</button></p>
+    </section>
+
+    <section class="proj-box hidden-box" id="result-box"></section>
+
+    <section class="proj-box">
+      <h2>📈 My rounds</h2>
+      <p class="tool-lead">Saved in this browser so I can see whether I'm improving.</p>
+      <div id="history"></div>
+    </section>
+
+    <p class="source-line">Definitions: BMIS 235 textbook, Key Terms pages for Chapters 1–7 (<a href="https://bmis235-cv3.pages.dev/" target="_blank" rel="noopener">bmis235-cv3.pages.dev</a>).</p>
+  </main>
+
+  <footer>Christian Mohlenhoff · BMIS 235 HTML-4 · <a href="index.html">Project home</a></footer>
+  <script src="mis-terms.js"></script>
+  <script src="scenarios.js"></script>
+</body>
+</html>

@@ -20,6 +20,11 @@ The theme and reward shop are built for my daughter so I can keep adding lessons
 | Links are magic doors | `<a href>`, exact/case-sensitive file names | HTML-3 |
 | One closet of outfits | One `styles.css` styles every page | HTML-3 |
 
+## My tools (Path 2)
+- `terms.html` / `terms.js`: **MIS Term Trainer**. Flashcards + quiz for all 70 textbook key terms (Ch. 1-7); misses repeat; score history.
+- `scenarios.html` / `scenarios.js`: **What's It Called?** 62 real situations; pick the term; shows the textbook definition and why.
+- `mis-terms.js`: the 70 terms, copied word for word from the class textbook's Key Terms pages (https://bmis235-cv3.pages.dev/) and checked against them.
+
 ## Bonus (beyond the assignment)
 Extra pages and animations for my daughter, kept in separate files (`fun.css`, `fun.js`) so the graded lessons stay the same:
 - Play Studio (`play.html`): unicorn dress-up, doll dress-up, and the Sparkle Drawing Studio (`draw-studio.js/.css`): big paper, 11 magic pens (glitter, glow, spray, hearts, stars, bubbles, paint bucket...), 140+ girly stamps, ready-made people to color in, 14 backgrounds, mirror mode, undo/redo, save, and a "fridge" of saved pictures

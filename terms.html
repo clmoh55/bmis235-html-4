@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MIS Term Trainer · BMIS 235 HTML-4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="stylesheet" href="tools.css">
+</head>
+<body class="project">
+  <header class="proj-header">
+    <div class="proj-id">BMIS 235 · HTML-4 · Tool 1 <span>MIS Term Trainer</span></div>
+    <nav class="tool-nav" aria-label="Project pages">
+      <a href="index.html">← Project home</a>
+      <a href="scenarios.html">Tool 2: What's It Called? →</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="proj-box">
+      <h1>MIS Term Trainer 🧠</h1>
+      <p class="tool-lead">Every definition is word for word from our textbook's Key Terms (Chapters 1–7).
+        Flip the cards to learn them, then take the quiz. Anything you miss keeps coming back until you get it.</p>
+
+      <div class="tool-row">
+        <span class="row-label">Chapters:</span>
+        <div class="chips" id="chapter-chips"></div>
+      </div>
+      <div class="tool-row">
+        <span class="row-label">Mode:</span>
+        <div class="seg" id="mode-seg">
+          <button data-mode="cards" class="on">🃏 Flashcards</button>
+          <button data-mode="quiz">✅ Quiz</button>
+        </div>
+        <span class="row-label">Quiz length:</span>
+        <div class="seg" id="len-seg">
+          <button data-len="10" class="on">10</button>
+          <button data-len="20">20</button>
+          <button data-len="0">All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flashcards -->
+    <section class="proj-box" id="cards-box">
+      <div class="deck-top"><span id="card-count"></span><label><input type="checkbox" id="def-first"> Show the definition first</label></div>
+      <button class="flash" id="flash" aria-live="polite">
+        <span class="flash-ch" id="flash-ch"></span>
+        <span class="flash-front" id="flash-front"></span>
+        <span class="flash-back" id="flash-back"></span>
+        <span class="flash-hint" id="flash-hint">Tap to flip</span>
+      </button>
+      <div class="deck-btns">
+        <button class="btn ghost" id="not-yet">🔁 Not yet</button>
+        <button class="btn" id="got-it">✅ I knew it</button>
+      </div>
+      <p class="deck-note" id="deck-note"></p>
+    </section>
+
+    <!-- Quiz -->
+    <section class="proj-box hidden-box" id="quiz-box">
+      <div class="deck-top"><span id="quiz-count"></span><span id="quiz-score"></span></div>
+      <p class="quiz-q" id="quiz-q"></p>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <p class="quiz-feedback" id="quiz-feedback"></p>
+      <p style="text-align:right"><button class="btn" id="quiz-next" disabled>Next →</button></p>
+    </section>
+
+    <section class="proj-box hidden-box" id="result-box"></section>
+
+    <section class="proj-box">
+      <h2>📈 My quiz history</h2>
+      <p class="tool-lead">Saved in this browser so I can see whether I'm improving.</p>
+      <div id="history"></div>
+    </section>
+
+    <p class="source-line">Source: BMIS 235 textbook, Key Terms pages for Chapters 1–7 (<a href="https://bmis235-cv3.pages.dev/" target="_blank" rel="noopener">bmis235-cv3.pages.dev</a>).</p>
+  </main>
+
+  <footer>Christian Mohlenhoff · BMIS 235 HTML-4 · <a href="index.html">Project home</a></footer>
+  <script src="mis-terms.js"></script>
+  <script src="terms.js"></script>
+</body>
+</html>
