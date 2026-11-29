@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Learning Villa · Play</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fun.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">🦄 Nia's <span>Learning</span> Villa</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn HTML</a>
+      <a href="abc.html">ABCs</a>
+      <a href="play.html">Play</a>
+      <a href="games.html">Games 🔒</a>
+      <a href="rewards.html">Rewards</a>
+    </nav>
+    <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
+  </header>
+
+  <main>
+    <h1>Play Studio 🎨</h1>
+
+    <!-- ===== Unicorn Dress-Up ===== -->
+    <section class="lesson" style="border-left-color: var(--pink)">
+      <h2>🦄 Dress Up Your Unicorn</h2>
+      <div class="studio">
+        <div class="stage" id="stage">
+          <div style="position:relative">
+            <svg viewBox="0 0 300 260" role="img" aria-label="A unicorn you can dress up">
+              <!-- tail -->
+              <path class="mane-part" fill="#9b5de5" d="M68 128 C 20 112, 10 180, 42 200 C 34 170, 48 150, 74 146 Z"/>
+              <!-- legs -->
+              <rect class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" x="92" y="160" width="20" height="62" rx="9"/>
+              <rect class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" x="122" y="164" width="20" height="60" rx="9"/>
+              <rect class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" x="168" y="164" width="20" height="60" rx="9"/>
+              <rect class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" x="196" y="160" width="20" height="62" rx="9"/>
+              <!-- hooves -->
+              <rect fill="#ff6fb5" x="92" y="212" width="20" height="12" rx="4"/>
+              <rect fill="#ff6fb5" x="122" y="214" width="20" height="12" rx="4"/>
+              <rect fill="#ff6fb5" x="168" y="214" width="20" height="12" rx="4"/>
+              <rect fill="#ff6fb5" x="196" y="212" width="20" height="12" rx="4"/>
+              <!-- body and neck -->
+              <ellipse class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" cx="150" cy="145" rx="86" ry="50"/>
+              <path class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" d="M192 118 L222 56 L252 72 L232 142 Z"/>
+              <!-- head -->
+              <ellipse class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" cx="245" cy="70" rx="33" ry="25"/>
+              <ellipse class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" cx="270" cy="82" rx="17" ry="14"/>
+              <!-- ear -->
+              <path class="body-part" fill="#ffffff" stroke="#3d2c5c" stroke-width="3" d="M226 52 L232 28 L244 50 Z"/>
+              <!-- horn -->
+              <path fill="#ffd93d" stroke="#3d2c5c" stroke-width="3" d="M240 48 L252 46 L238 4 Z"/>
+              <path d="M242 36 L249 34 M241 24 L246 23" stroke="#3d2c5c" stroke-width="2"/>
+              <!-- mane -->
+              <circle class="mane-part" fill="#ff6fb5" cx="222" cy="50" r="15"/>
+              <circle class="mane-part" fill="#9b5de5" cx="213" cy="70" r="15"/>
+              <circle class="mane-part" fill="#4cc9f0" cx="206" cy="90" r="15"/>
+              <circle class="mane-part" fill="#ffd93d" cx="200" cy="110" r="14"/>
+              <!-- face -->
+              <circle fill="#3d2c5c" cx="250" cy="64" r="5"/>
+              <circle fill="#ffffff" cx="252" cy="62" r="1.6"/>
+              <path d="M246 57 L243 52 M250 56 L250 51 M254 57 L257 52" stroke="#3d2c5c" stroke-width="2"/>
+              <circle fill="#ff6fb5" opacity=".5" cx="262" cy="78" r="6"/>
+              <path d="M268 90 Q274 95 280 89" stroke="#3d2c5c" stroke-width="2.5" fill="none"/>
+            </svg>
+            <!-- accessories (hidden until tapped) -->
+            <div class="accessory hidden" id="acc-crown"   style="left:76%;top:9%;transform:translate(-50%,-50%)">👑</div>
+            <div class="accessory hidden" id="acc-bow"     style="left:69%;top:22%;transform:translate(-50%,-50%) rotate(-15deg)">🎀</div>
+            <div class="accessory hidden" id="acc-glasses" style="left:85%;top:25%;transform:translate(-50%,-50%);font-size:2.2rem">🕶️</div>
+            <div class="accessory hidden" id="acc-watch"   style="left:69%;top:74%;transform:translate(-50%,-50%);font-size:2.2rem">⌚</div>
+            <div class="accessory hidden" id="acc-flower"  style="left:12%;top:60%;transform:translate(-50%,-50%)">🌸</div>
+            <div class="accessory hidden" id="acc-purse"   style="left:48%;top:56%;transform:translate(-50%,-50%)">👛</div>
+            <div class="accessory hidden" id="acc-heart"   style="left:94%;top:8%;transform:translate(-50%,-50%);font-size:2.2rem">💖</div>
+          </div>
+        </div>
+
+        <div>
+          <h3>Body color</h3>
+          <div class="swatches">
+            <button class="swatch" style="background:#ffffff" data-body="#ffffff" aria-label="white"></button>
+            <button class="swatch" style="background:#ffd1e8" data-body="#ffd1e8" aria-label="pink"></button>
+            <button class="swatch" style="background:#e3d3ff" data-body="#e3d3ff" aria-label="purple"></button>
+            <button class="swatch" style="background:#d2f3ff" data-body="#d2f3ff" aria-label="blue"></button>
+            <button class="swatch" style="background:#fff1a8" data-body="#fff1a8" aria-label="yellow"></button>
+          </div>
+          <h3>Mane color</h3>
+          <div class="swatches">
+            <button class="swatch" style="background:#ff6fb5" data-mane="#ff6fb5" aria-label="pink"></button>
+            <button class="swatch" style="background:#9b5de5" data-mane="#9b5de5" aria-label="purple"></button>
+            <button class="swatch" style="background:#e63946" data-mane="#e63946" aria-label="red"></button>
+            <button class="swatch" style="background:#4cc9f0" data-mane="#4cc9f0" aria-label="blue"></button>
+            <button class="swatch" style="background:#ffd93d" data-mane="#ffd93d" aria-label="yellow"></button>
+            <button class="btn yellow" id="rainbow-mane">🌈 Rainbow!</button>
+          </div>
+          <h3>Fashion &amp; sparkle</h3>
+          <div class="choices">
+            <button class="btn ghost toggle" data-acc="acc-crown">👑 Crown</button>
+            <button class="btn ghost toggle" data-acc="acc-bow">🎀 Bow</button>
+            <button class="btn ghost toggle" data-acc="acc-glasses">🕶️ Shades</button>
+            <button class="btn ghost toggle" data-acc="acc-watch">⌚ Pink watch</button>
+            <button class="btn ghost toggle" data-acc="acc-flower">🌸 Flower</button>
+            <button class="btn ghost toggle" data-acc="acc-purse">👛 Purse</button>
+            <button class="btn ghost toggle" data-acc="acc-heart">💖 Heart</button>
+          </div>
+          <h3>Where is she?</h3>
+          <div class="choices">
+            <button class="btn ghost" data-bg="#ffffff">⬜ Plain</button>
+            <button class="btn ghost" data-bg="linear-gradient(180deg,#4cc9f0,#ffe3f1)">☁️ Sky</button>
+            <button class="btn ghost" data-bg="linear-gradient(180deg,#3d2c5c,#9b5de5)">🌙 Night</button>
+            <button class="btn ghost" data-bg="linear-gradient(135deg,#ff6fb5,#ffd93d,#4cc9f0,#9b5de5)">🌈 Rainbow</button>
+          </div>
+          <p><button class="btn" id="show-off">✨ Show off my unicorn!</button></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Sparkle Drawing ===== -->
+    <section class="draw-wrap">
+      <h2>🖍️ Sparkle Drawing</h2>
+      <div class="swatches">
+        <button class="swatch" style="background:#ff6fb5" data-pen="#ff6fb5" aria-label="pink"></button>
+        <button class="swatch" style="background:#9b5de5" data-pen="#9b5de5" aria-label="purple"></button>
+        <button class="swatch" style="background:#e63946" data-pen="#e63946" aria-label="red"></button>
+        <button class="swatch" style="background:#4cc9f0" data-pen="#4cc9f0" aria-label="blue"></button>
+        <button class="swatch" style="background:#ffd93d" data-pen="#ffd93d" aria-label="yellow"></button>
+        <button class="swatch" style="background:#3d2c5c" data-pen="#3d2c5c" aria-label="dark purple"></button>
+        <button class="btn yellow" id="rainbow-pen">🌈 Rainbow pen</button>
+      </div>
+      <div class="choices">
+        <span style="align-self:center;font-weight:700">Stamps:</span>
+        <button class="btn ghost" data-stamp="⭐">⭐</button>
+        <button class="btn ghost" data-stamp="🦄">🦄</button>
+        <button class="btn ghost" data-stamp="💖">💖</button>
+        <button class="btn ghost" data-stamp="🌸">🌸</button>
+        <button class="btn ghost" data-stamp="👑">👑</button>
+        <button class="btn ghost" data-stamp="🦋">🦋</button>
+        <label style="align-self:center;font-weight:700">Size <input type="range" id="pen-size" min="4" max="30" value="12"></label>
+      </div>
+      <canvas id="draw-pad" aria-label="Drawing area"></canvas>
+      <p>
+        <button class="btn" id="done-drawing">🎉 I'm done!</button>
+        <button class="btn ghost" id="clear-pad">🧽 Start over</button>
+      </p>
+    </section>
+  </main>
+
+  <footer>Made with 💖 for Nia · BMIS 235 HTML-4 (bonus page)</footer>
+  <script src="script.js"></script>
+  <script src="fun.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Learning Villa · Games</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="fun.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">🦄 Nia's <span>Learning</span> Villa</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn HTML</a>
+      <a href="abc.html">ABCs</a>
+      <a href="play.html">Play</a>
+      <a href="games.html">Games 🔒</a>
+      <a href="rewards.html">Rewards</a>
+    </nav>
+    <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
+  </header>
+
+  <main>
+    <h1>Game Room 🎮</h1>
+
+    <!-- Parent lock: script in fun.js checks the PIN -->
+    <div class="lock-box" id="lock-box">
+      <h2>🔒 Grown-up PIN</h2>
+      <p>Ask Daddy to open the Game Room!</p>
+      <div class="pin-dots" id="pin-dots"></div>
+      <div class="pin-pad">
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+        <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+        <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <button data-key="clear">✖</button><button data-key="0">0</button><button data-key="back">⌫</button>
+      </div>
+      <p class="feedback bad" id="pin-msg"></p>
+    </div>
+
+    <div id="games-area" class="hidden">
+      <div class="game-tabs">
+        <button class="btn" data-game="memory-game">🃏 Memory Match</button>
+        <button class="btn purple" data-game="pop-game">🎈 Balloon Pop</button>
+        <button class="btn blue" data-game="color-game">🎨 Color Hunt</button>
+      </div>
+
+      <section class="game-panel" id="memory-game">
+        <h2>🃏 Memory Match</h2>
+        <p id="memory-status">Find the matching pairs!</p>
+        <div class="memory-grid" id="memory-grid"></div>
+        <button class="btn yellow" id="memory-new">New game</button>
+      </section>
+
+      <section class="game-panel hidden" id="pop-game">
+        <h2>🎈 Balloon Pop</h2>
+        <p>Pop as many as you can! Pop 8 to earn a star. ⭐</p>
+        <p><strong>Popped: <span id="pop-score">0</span></strong> · ⏱️ <span id="pop-time">30</span></p>
+        <button class="btn purple" id="pop-start">Start 🎈</button>
+        <div class="sky" id="sky"></div>
+      </section>
+
+      <section class="game-panel hidden" id="color-game">
+        <h2>🎨 Color Hunt</h2>
+        <p id="color-ask">Listen and tap the right color!</p>
+        <div class="color-dots" id="color-dots"></div>
+        <button class="btn blue" id="color-start">Start 🎨</button>
+      </section>
+
+      <p style="text-align:center;margin-top:24px"><button class="btn ghost" id="lock-again">🔒 Lock the Game Room</button></p>
+    </div>
+  </main>
+
+  <footer>Made with 💖 for Nia · BMIS 235 HTML-4 (bonus page)</footer>
+  <script src="script.js"></script>
+  <script src="fun.js"></script>
+</body>
+</html>
