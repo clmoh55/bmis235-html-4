@@ -356,9 +356,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Highlight the current page in the menu
-  const here = location.pathname.split("/").pop() || "index.html";
+  // Cloudflare drops ".html" from addresses, so compare names without it
+  const here = (location.pathname.split("/").pop() || "index").replace(".html", "");
   document.querySelectorAll("nav a").forEach(a => {
-    if (a.getAttribute("href") === here) a.classList.add("active");
+    if (a.getAttribute("href").replace(".html", "") === here) a.classList.add("active");
   });
 
   // Birthday countdown + note
