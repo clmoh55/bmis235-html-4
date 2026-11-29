@@ -25,6 +25,7 @@ Extra pages and animations for my daughter, kept in separate files (`fun.css`, `
 - Play Studio (`play.html`): unicorn dress-up and a sparkle drawing pad
 - Game Room (`games.html`): memory match, balloon pop, color hunt behind a parent PIN
 - Unicorn parades, floating balloons, tap sparkles, sounds, and emoji "doors" that whoosh to each page
+- Daily love note from Daddy held by a unicorn (a new message each day), plus tap-for-fun extras: pop-able friend bubbles, peekaboo animals, a wishing star, a surprise gift, a dance party button, bouncy page titles, and a talking star counter (none of these give stars)
 
 ## My path
 Path 2: Full build
