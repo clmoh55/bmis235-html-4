@@ -4,22 +4,26 @@
   <!-- HEAD = info ABOUT the page. Nothing in here shows up on the screen. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nia's Star Academy · Home</title>
+  <title>Nia's Learning Villa · Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
   <!-- ONE stylesheet for every page -->
   <link rel="stylesheet" href="styles.css">
+  <!-- bonus animations and play pages -->
+  <link rel="stylesheet" href="fun.css">
 </head>
-<body>
+<body data-balloons="yes">
   <!-- BODY = everything you SEE. -->
 
   <!-- One menu, copied onto every page (HTML-3) -->
   <header class="site-header">
-    <a class="logo" href="index.html">🦄 Nia's <span>Star</span> Academy</a>
+    <a class="logo" href="index.html">🦄 Nia's <span>Learning</span> Villa</a>
     <nav>
       <a href="index.html">Home</a>
       <a href="learn.html">Learn HTML</a>
       <a href="abc.html">ABCs</a>
+      <a href="play.html">Play</a>
+      <a href="games.html">Games 🔒</a>
       <a href="rewards.html">Rewards</a>
     </nav>
     <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
@@ -27,8 +31,16 @@
 
   <main>
     <section class="hero">
-      <div class="emoji-row">🦄 🌈 👑 💖 🎀</div>
-      <h1>Learn how websites work, one star at a time!</h1>
+      <!-- Emoji doors: tap one and it whooshes you to that page (fun.js) -->
+      <div class="door-row">
+        <a class="fly-link wiggle" href="learn.html" data-say="Let's learn!">🦄<small>Learn</small></a>
+        <a class="fly-link wiggle" href="abc.html" data-say="A B C!">🌈<small>ABCs</small></a>
+        <a class="fly-link wiggle" href="play.html" data-say="Let's play!">🎨<small>Play</small></a>
+        <a class="fly-link wiggle" href="games.html" data-say="Game time!">🎮<small>Games</small></a>
+        <a class="fly-link wiggle" href="rewards.html" data-say="Prizes!">👑<small>Prizes</small></a>
+      </div>
+      <h1>Welcome to Nia's Learning Villa! 🏰</h1>
+      <h2>Learn how websites work, one star at a time!</h2>
       <p>This site teaches the building blocks of a web page, explained so simply that a 4-year-old princess could follow along.
          Finish a lesson, earn stars, and trade them for real rewards.</p>
       <a class="btn" href="learn.html">Start learning ✨</a>
@@ -68,6 +80,16 @@
         <h3>Nia's ABCs</h3>
         <p>Tap, listen, and find letters.</p>
       </a>
+      <a class="card" href="play.html" style="text-decoration:none;color:inherit">
+        <div class="big">🦄</div>
+        <h3>Play Studio</h3>
+        <p>Dress up a unicorn and draw with sparkles. (Bonus)</p>
+      </a>
+      <a class="card" href="games.html" style="text-decoration:none;color:inherit">
+        <div class="big">🎮</div>
+        <h3>Game Room 🔒</h3>
+        <p>Memory, balloons, and colors. Grown-up PIN. (Bonus)</p>
+      </a>
     </div>
 
     <div class="grid">
@@ -94,5 +116,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="fun.js"></script>
 </body>
 </html>
