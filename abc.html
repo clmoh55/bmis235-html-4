@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Star Academy · ABCs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">🦄 Nia's <span>Star</span> Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn HTML</a>
+      <a href="abc.html">ABCs</a>
+      <a href="rewards.html">Rewards</a>
+    </nav>
+    <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
+  </header>
+
+  <main>
+    <h1>Nia's ABCs 🔤</h1>
+    <p>Tap a letter to hear it. Tap all 26 for <strong>3 stars</strong>! Then play <em>Find the Letter</em> for more.</p>
+
+    <div class="letter-show" aria-live="polite">
+      <div class="huge" id="big-letter">Aa</div>
+      <div class="pic" id="big-pic">🍎</div>
+      <h2 id="big-word">Tap a letter!</h2>
+      <button class="btn yellow" id="find-game">🔍 Play Find the Letter</button>
+      <p class="feedback" id="abc-feedback"></p>
+    </div>
+
+    <!-- script.js builds the 26 letter buttons inside this box -->
+    <div class="abc-grid" id="abc-grid"></div>
+  </main>
+
+  <footer>Made with 💖 for Nia · BMIS 235 HTML-4</footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- HEAD = info ABOUT the page. Nothing in here shows up on the screen. -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Star Academy · Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- ONE stylesheet for every page -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- BODY = everything you SEE. -->
+
+  <!-- One menu, copied onto every page (HTML-3) -->
+  <header class="site-header">
+    <a class="logo" href="index.html">🦄 Nia's <span>Star</span> Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn HTML</a>
+      <a href="abc.html">ABCs</a>
+      <a href="rewards.html">Rewards</a>
+    </nav>
+    <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="emoji-row">🦄 🌈 👑 💖 🎀</div>
+      <h1>Learn how websites work, one star at a time!</h1>
+      <p>This site teaches the building blocks of a web page, explained so simply that a 4-year-old princess could follow along.
+         Finish a lesson, earn stars, and trade them for real rewards.</p>
+      <a class="btn" href="learn.html">Start learning ✨</a>
+      <a class="btn purple" href="rewards.html">See rewards 🎟️</a>
+    </section>
+
+    <h2>💜 Pick a lesson</h2>
+    <div class="grid">
+      <!-- Each card is the same "box" reused (one component) -->
+      <a class="card" data-lesson="tags" href="learn.html#tags" style="text-decoration:none;color:inherit">
+        <div class="big">🏷️</div>
+        <h3>Tags are like lunchboxes</h3>
+        <p>Every tag opens and closes. (HTML-1)</p>
+      </a>
+      <a class="card" data-lesson="headbody" href="learn.html#headbody" style="text-decoration:none;color:inherit">
+        <div class="big">🧠</div>
+        <h3>Head vs. Body</h3>
+        <p>Thinking stuff vs. showing stuff. (HTML-1)</p>
+      </a>
+      <a class="card" data-lesson="images" href="learn.html#images" style="text-decoration:none;color:inherit">
+        <div class="big">🖼️</div>
+        <h3>Pictures need words</h3>
+        <p>The &lt;img&gt; tag and alt text. (HTML-2)</p>
+      </a>
+      <a class="card" data-lesson="links" href="learn.html#links" style="text-decoration:none;color:inherit">
+        <div class="big">🔗</div>
+        <h3>Links are magic doors</h3>
+        <p>How one page finds another. (HTML-3)</p>
+      </a>
+      <a class="card" data-lesson="stylesheet" href="learn.html#stylesheet" style="text-decoration:none;color:inherit">
+        <div class="big">🎨</div>
+        <h3>One closet of outfits</h3>
+        <p>One stylesheet dresses every page. (HTML-3)</p>
+      </a>
+      <a class="card" data-lesson="abc-all" href="abc.html" style="text-decoration:none;color:inherit">
+        <div class="big">🔤</div>
+        <h3>Nia's ABCs</h3>
+        <p>Tap, listen, and find letters.</p>
+      </a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>⭐ How stars work</h3>
+        <p>Finish a lesson to earn stars. Your stars are saved in <em>this browser</em> (that's called <code>localStorage</code>), so they're still here tomorrow on this device.</p>
+      </div>
+      <div class="card">
+        <h3>🎂 Birthday countdown</h3>
+        <p>Nia's next birthday is in <strong id="bday-countdown">…</strong></p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Birthday sticky note: script.js shows it on August 6 -->
+  <div class="sticky" id="birthday-note" aria-live="polite">
+    <button aria-label="Close note">✖</button>
+    <div class="msg"></div>
+  </div>
+
+  <footer>
+    Made with 💖 for Nia · BMIS 235 HTML-4 ·
+    <button id="preview-bday">preview birthday note</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

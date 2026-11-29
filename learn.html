@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Star Academy · Learn HTML</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">🦄 Nia's <span>Star</span> Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn HTML</a>
+      <a href="abc.html">ABCs</a>
+      <a href="rewards.html">Rewards</a>
+    </nav>
+    <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
+  </header>
+
+  <main>
+    <h1>Learn HTML 🏰</h1>
+    <p>Five tiny lessons. Each one has a <strong>grown-up explanation</strong>, a <strong>kid-simple version</strong>, and a game to earn stars.</p>
+
+    <!-- ========== Lesson 1: Tags (HTML-1) ========== -->
+    <section class="lesson" id="tags">
+      <h2>1 · Tags are like lunchboxes 🏷️</h2>
+      <p>HTML is made of <strong>tags</strong>. A tag tells the browser what something <em>is</em>: a heading, a paragraph, a picture.
+         Most tags come in pairs: an <strong>opening tag</strong> and a <strong>closing tag</strong> with a slash <code>/</code>.
+         Whatever goes between them is the content.</p>
+      <pre class="code"><span class="tag">&lt;h1&gt;</span>Hi Nia!<span class="tag">&lt;/h1&gt;</span>
+<span class="tag">&lt;p&gt;</span>You are a <span class="tag">&lt;strong&gt;</span>superstar<span class="tag">&lt;/strong&gt;</span>.<span class="tag">&lt;/p&gt;</span></pre>
+      <p class="simple">👧 <strong>Kid version:</strong> A tag is a lunchbox. You open it, put your sandwich inside, and close it. If you forget to close it, your lunch falls out!</p>
+
+      <div class="quiz" data-stars="1">
+        <p><strong>🎮 Game:</strong> Which tag closes this lunchbox? <code>&lt;h1&gt;Hi Nia! ____</code></p>
+        <div class="choices">
+          <button class="btn ghost" data-quiz="tags" data-correct="no"  data-why="That opens a NEW lunchbox instead of closing this one.">&lt;h1&gt;</button>
+          <button class="btn ghost" data-quiz="tags" data-correct="yes" data-why="Yes! A closing tag has a forward slash: &lt;/h1&gt;.">&lt;/h1&gt;</button>
+          <button class="btn ghost" data-quiz="tags" data-correct="no"  data-why="Close, but that's a backslash. HTML uses a forward slash /.">&lt;\h1&gt;</button>
+          <button class="btn ghost" data-quiz="tags" data-correct="no"  data-why="That closes a paragraph, but we opened an h1. They have to match.">&lt;/p&gt;</button>
+        </div>
+        <p class="feedback"></p>
+      </div>
+    </section>
+
+    <!-- ========== Lesson 2: Head vs Body (HTML-1) ========== -->
+    <section class="lesson" id="headbody">
+      <h2>2 · Head vs. Body 🧠💃</h2>
+      <p>Every page has two parts. The <code>&lt;head&gt;</code> holds information <em>about</em> the page: its title in the browser tab,
+         its character set, and links to files like the stylesheet. You don't see it on the page itself.
+         The <code>&lt;body&gt;</code> holds everything you actually <em>see</em>: headings, paragraphs, pictures, links, menus.</p>
+      <pre class="code"><span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;head&gt;</span>   ← thinking stuff (title, styles.css)
+  <span class="tag">&lt;/head&gt;</span>
+  <span class="tag">&lt;body&gt;</span>   ← showing stuff (words, pictures)
+  <span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+      <p class="simple">👧 <strong>Kid version:</strong> Your head is where you <em>think</em>: your name, what outfit to wear. Your body is what people <em>see</em> when you dance!</p>
+
+      <p><strong>🎮 Game:</strong> Tap a tag, then tap the box it belongs in. (+2 ⭐)</p>
+      <div id="chip-pool" data-bucket="pool">
+        <span class="chip" data-goes="head">&lt;title&gt;</span>
+        <span class="chip" data-goes="body">&lt;h1&gt;</span>
+        <span class="chip" data-goes="head">&lt;link rel="stylesheet"&gt;</span>
+        <span class="chip" data-goes="body">&lt;img&gt;</span>
+        <span class="chip" data-goes="head">&lt;meta charset="utf-8"&gt;</span>
+        <span class="chip" data-goes="body">&lt;p&gt;</span>
+        <span class="chip" data-goes="body">&lt;nav&gt;</span>
+      </div>
+      <div class="sort-area">
+        <div class="bucket head" data-bucket="head"><h3>🧠 &lt;head&gt;</h3></div>
+        <div class="bucket body" data-bucket="body"><h3>💃 &lt;body&gt;</h3></div>
+      </div>
+      <p><button class="btn purple" id="check-sort">Check my boxes</button></p>
+      <p class="feedback" id="sort-feedback"></p>
+    </section>
+
+    <!-- ========== Lesson 3: Images (HTML-2) ========== -->
+    <section class="lesson" id="images">
+      <h2>3 · Pictures need words 🖼️</h2>
+      <p>The <code>&lt;img&gt;</code> tag brings a picture into the page. It has no closing tag. It needs two <strong>attributes</strong>:
+         <code>src</code> (where the picture file is) and <code>alt</code> (words that describe it).
+         Alt text is read aloud by screen readers and shows up if the picture can't load.</p>
+      <pre class="code"><span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="val">"img/unicorn.png"</span> <span class="attr">alt</span>=<span class="val">"A pink unicorn with a rainbow mane"</span><span class="tag">&gt;</span></pre>
+      <p class="simple">👧 <strong>Kid version:</strong> <code>src</code> tells the computer <em>where</em> the picture lives. <code>alt</code> tells a friend who can't see it <em>what</em> the picture is.</p>
+
+      <div class="quiz" data-stars="1">
+        <p><strong>🎮 Game:</strong> Which one correctly shows a unicorn picture?</p>
+        <div class="choices">
+          <button class="btn ghost" data-quiz="images" data-correct="no"  data-why="There's no &lt;picture-of&gt; tag. Pictures use &lt;img&gt;.">&lt;picture-of&gt;unicorn&lt;/picture-of&gt;</button>
+          <button class="btn ghost" data-quiz="images" data-correct="no"  data-why="It's missing src, so the browser doesn't know where the picture is.">&lt;img alt="unicorn"&gt;</button>
+          <button class="btn ghost" data-quiz="images" data-correct="yes" data-why="Yes! src says where, alt says what.">&lt;img src="img/unicorn.png" alt="A pink unicorn"&gt;</button>
+        </div>
+        <p class="feedback"></p>
+      </div>
+    </section>
+
+    <!-- ========== Lesson 4: Links (HTML-3) ========== -->
+    <section class="lesson" id="links">
+      <h2>4 · Links are magic doors 🔗🚪</h2>
+      <p>A link uses the <code>&lt;a&gt;</code> tag. The <code>href</code> attribute is the address of the page to open.
+         If the page is in the same folder, the address is just its file name. On GitHub Pages, file names are
+         <strong>case-sensitive</strong>, so <code>Spokane.html</code> and <code>spokane.html</code> are different files.</p>
+      <pre class="code"><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="val">"rewards.html"</span><span class="tag">&gt;</span>See my rewards<span class="tag">&lt;/a&gt;</span></pre>
+      <p class="simple">👧 <strong>Kid version:</strong> A link is a magic door. The <code>href</code> is the name written on the door. Spell it <em>exactly</em> right, or the door won't open!</p>
+
+      <div class="quiz" data-stars="1">
+        <p><strong>🎮 Game:</strong> The file is named <code>spokane.html</code>. Which door opens?</p>
+        <div class="choices">
+          <button class="btn ghost" data-quiz="links" data-correct="no"  data-why="Capital letters matter on GitHub Pages. Spokane.HTML is a different name.">&lt;a href="Spokane.HTML"&gt;</button>
+          <button class="btn ghost" data-quiz="links" data-correct="no"  data-why="No href means the door has no address, so it goes nowhere.">&lt;a&gt;spokane.html&lt;/a&gt;</button>
+          <button class="btn ghost" data-quiz="links" data-correct="yes" data-why="Yes! The href matches the file name exactly.">&lt;a href="spokane.html"&gt;</button>
+          <button class="btn ghost" data-quiz="links" data-correct="no"  data-why=".htm is a different file name than .html.">&lt;a href="spokane.htm"&gt;</button>
+        </div>
+        <p class="feedback"></p>
+      </div>
+      <p>Try it for real: <a href="rewards.html">this is a magic door to the Rewards page</a>.</p>
+    </section>
+
+    <!-- ========== Lesson 5: One stylesheet (HTML-3) ========== -->
+    <section class="lesson" id="stylesheet">
+      <h2>5 · One closet of outfits 🎨👗</h2>
+      <p>Instead of styling every page separately, put all your styles in one file, <code>styles.css</code>, and link it in the
+         <code>&lt;head&gt;</code> of every page. Change a color in that one file and <strong>every page</strong> that links to it changes.
+         That's how a site keeps one brand.</p>
+      <pre class="code"><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="val">"stylesheet"</span> <span class="attr">href</span>=<span class="val">"styles.css"</span><span class="tag">&gt;</span>
+
+/* inside styles.css */
+.bar { background: <span class="val" id="css-line">#ff6fb5</span>; }</pre>
+      <p class="simple">👧 <strong>Kid version:</strong> All your dolls share one closet. Pick a new color dress in the closet, and <em>every</em> doll wears it!</p>
+
+      <p><strong>🎮 Game:</strong> Pick a color for the "closet" and watch all three pages change. <input type="color" id="brand-color" value="#ff6fb5" aria-label="Pick a brand color"></p>
+      <div class="mini-pages">
+        <div class="mini-page"><div class="bar">index.html</div><p>Home page</p></div>
+        <div class="mini-page"><div class="bar">learn.html</div><p>Lessons page</p></div>
+        <div class="mini-page"><div class="bar">rewards.html</div><p>Rewards page</p></div>
+      </div>
+      <p><button class="btn purple" id="css-done">I changed the closet! (+2 ⭐)</button></p>
+      <p class="feedback good" id="css-feedback"></p>
+    </section>
+  </main>
+
+  <footer>Made with 💖 for Nia · BMIS 235 HTML-4</footer>
+  <script src="script.js"></script>
+</body>
+</html>

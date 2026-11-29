@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nia's Star Academy · Rewards</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">🦄 Nia's <span>Star</span> Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="learn.html">Learn HTML</a>
+      <a href="abc.html">ABCs</a>
+      <a href="rewards.html">Rewards</a>
+    </nav>
+    <div class="star-counter">⭐ <span class="star-count">0</span> stars</div>
+  </header>
+
+  <main>
+    <h1>Reward Shop 🎟️</h1>
+    <p>Trade your stars for a prize! A coupon pops up. Show it to Daddy to cash it in.</p>
+
+    <div class="grid" id="reward-shop">
+      <div class="coupon">
+        <div class="big" style="font-size:3rem">🐶📺</div>
+        <h3>Watch Bluey</h3>
+        <p class="cost">5 ⭐</p>
+        <button class="btn" data-cost="5" data-reward="One episode of Bluey 🐶">Redeem</button>
+      </div>
+      <div class="coupon">
+        <div class="big" style="font-size:3rem">🎤💃</div>
+        <h3>K-pop Dance Party</h3>
+        <p class="cost">5 ⭐</p>
+        <button class="btn purple" data-cost="5" data-reward="K-pop dance party! 🎤💃">Redeem</button>
+      </div>
+      <div class="coupon">
+        <div class="big" style="font-size:3rem">👑✨</div>
+        <h3>Nia's Choice</h3>
+        <p class="cost">8 ⭐</p>
+        <button class="btn blue" data-cost="8" data-reward="Nia picks the prize! 👑">Redeem</button>
+      </div>
+      <div class="coupon">
+        <div class="big" style="font-size:3rem">⭐🦄</div>
+        <h3>Play Star Catch</h3>
+        <p class="cost">3 ⭐</p>
+        <button class="btn yellow" data-cost="3" data-reward="game">Play</button>
+      </div>
+    </div>
+
+    <div class="ticket" id="ticket" aria-live="polite"></div>
+
+    <div class="game-box" id="game-box">
+      <div class="game-hud"><span>Caught: <span id="game-score">0</span></span><span>⏱️ <span id="game-time">20</span></span></div>
+    </div>
+
+    <p style="margin-top:30px"><button class="btn ghost" id="reset-stars">Parent: reset stars</button></p>
+  </main>
+
+  <footer>Made with 💖 for Nia · BMIS 235 HTML-4</footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+# BMIS 235 · HTML-4 · Nia's Star Academy
+
+**Name:** Christian Mohlenhoff  **GU username:** cmohlenhoff
+
+**My live page (GitHub Pages):** https://clmoh55.github.io/bmis235-html-4/
+**My live page (Cloudflare):** _add your Cloudflare link here_
+
+**Instructions:** https://gu-27.github.io/html-module/html-4.html
+
+## What it is
+A themed learning tool that teaches HTML-1 to HTML-3 ideas through tiny lessons, games, and a star-reward system.
+Each lesson has a grown-up explanation, a "kid version" (explained simply enough for my 4-year-old), and a practice game.
+The theme and reward shop are built for my daughter so I can keep adding lessons for her as she grows.
+
+| Lesson | Concept | From |
+|---|---|---|
+| Tags are like lunchboxes | Opening/closing tags | HTML-1 |
+| Head vs. Body | What goes in `<head>` vs `<body>` | HTML-1 |
+| Pictures need words | `<img>`, `src`, `alt` | HTML-2 |
+| Links are magic doors | `<a href>`, exact/case-sensitive file names | HTML-3 |
+| One closet of outfits | One `styles.css` styles every page | HTML-3 |
+
+## My path
+Path 2: Full build
+
+## Built for how I learn
+**Practice / Do:** every concept ends in a hands-on game (pick the closing tag, sort tags into head/body, spot the broken link, recolor three pages from one stylesheet).
+
+## By hand vs by AI
+I made: _(fill in honestly: e.g., the theme idea, lesson choices, reward list, edits I made)_
+AI made: first draft of index.html, learn.html, abc.html, rewards.html, styles.css, script.js (Claude)
+I checked it by: _(e.g., reading every line, testing every game and link on my laptop and phone, checking each lesson's facts against the HTML-1 to HTML-3 instructions)_
+
+## Classmate test + one fix
+Tester: _name_
+What confused them: _..._
+What I fixed: _..._
+
+## Files
+- `index.html` home · `learn.html` HTML lessons · `abc.html` ABC games · `rewards.html` reward shop
+- `styles.css` one stylesheet for every page
+- `script.js` stars (saved in the browser with `localStorage`), games, birthday note
