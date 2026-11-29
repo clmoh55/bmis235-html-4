@@ -8,9 +8,11 @@
 **Instructions:** https://gu-27.github.io/html-module/html-4.html
 
 ## What it is
-A themed learning tool that teaches HTML-1 to HTML-3 ideas through tiny lessons, games, and a star-reward system.
-Each lesson has a grown-up explanation, a "kid version" (explained simply enough for my 4-year-old), and a practice game.
-The theme and reward shop are built for my daughter so I can keep adding lessons for her as she grows.
+**My problem (Path 2):** learning the actual terminology behind AI and information systems in BMIS 235. I'd used a lot of this at work but didn't know the names or full definitions, and my quiz scores showed it. The full three-line problem statement is at the top of the live home page.
+
+**My two tools** (linked from the home page) drill the textbook's key terms for Chapters 1-7: a flashcard/quiz trainer and a real-situation "What's it called?" game.
+
+**Bonus:** Nia's Learning Villa, a site for my 4-year-old daughter with simple HTML-1 to HTML-3 lessons, games, and a star-reward shop:
 
 | Lesson | Concept | From |
 |---|---|---|
@@ -37,15 +39,15 @@ Extra pages and animations for my daughter, kept in separate files (`fun.css`, `
 Path 2: Full build
 
 ## Built for how I learn
-**Practice / Do:** every concept ends in a hands-on game (pick the closing tag, sort tags into head/body, spot the broken link, recolor three pages from one stylesheet).
+**Practice / Do** and **story:** I learn best by actually applying things. The Term Trainer is practice (flashcards and a quiz where misses come back until I get them), and What's It Called? is story (real situations, many like ones from my own work, where I name the term).
 
 ## By hand vs by AI
-I made: _(fill in honestly: e.g., the theme idea, lesson choices, reward list, edits I made)_
-AI made: first draft of index.html, learn.html, abc.html, rewards.html, styles.css, script.js (Claude)
-I checked it by: _(e.g., reading every line, testing every game and link on my laptop and phone, checking each lesson's facts against the HTML-1 to HTML-3 instructions)_
+I made: _(fill in: from my "Did it work?" answers)_
+AI made (Claude): the code for every page, both study tools, the Villa's games/drawing studio/Break Time page, the computer-voice clips, and cutting/cleaning my voice recordings into clips
+I checked it by: _(fill in: from my "Did it work?" answers)_
 
 ## Classmate test + one fix
-Tester: _name_
+Tester: _(classmate's first name)_
 What confused them: _..._
 What I fixed: _..._
 
