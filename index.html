@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="styles.css">
   <!-- bonus animations and play pages -->
   <link rel="stylesheet" href="fun.css">
+  <link rel="stylesheet" href="birthday.css">
 </head>
 <body data-balloons="yes">
   <!-- BODY = everything you SEE. -->
@@ -30,6 +31,43 @@
   </header>
 
   <main>
+    <!-- ===== Birthday party banner (birthday.js fills in the numbers) ===== -->
+    <section class="bday-banner" id="bday-banner">
+      <span class="bday-balloon b1">🎈</span><span class="bday-balloon b2">🎈</span>
+      <span class="bday-balloon b3">🎈</span><span class="bday-balloon b4">🎈</span>
+      <h2 class="bday-title">🎉 Nia's Birthday Countdown 🎉</h2>
+      <div class="bday-grid">
+        <button class="bday-cake" id="bday-cake" aria-label="Tap the cake to sing Happy Birthday">
+          <span class="candles" id="bday-candles"></span>
+          <span class="tier top"></span>
+          <span class="tier bottom"></span>
+          <span class="plate"></span>
+          <small>Tap the cake! 🎵</small>
+        </button>
+
+        <div class="bday-count">
+          <div class="bday-tiles" id="bday-tiles" aria-live="polite"></div>
+          <p class="bday-label" id="bday-label">sleeps 😴 until Nia's birthday!</p>
+          <div class="bday-track" aria-hidden="true">
+            <div class="bday-fill" id="bday-fill"></div>
+            <span class="bday-runner" id="bday-runner">🦄</span>
+            <span class="bday-goal">🎂</span>
+          </div>
+          <p class="bday-date" id="bday-date"></p>
+        </div>
+
+        <div class="bday-age">
+          <div class="bday-age-num" id="bday-age-num">4</div>
+          <button class="btn bday-age-btn" id="bday-age-btn">✋ I'm 4!</button>
+        </div>
+      </div>
+      <div class="bday-pop hidden" id="bday-pop" role="dialog" aria-live="polite">
+        <div class="bday-pop-now"></div>
+        <div class="bday-pop-arrow">⬇️</div>
+        <div class="bday-pop-next"></div>
+      </div>
+    </section>
+
     <section class="hero">
       <!-- Emoji doors: tap one and it whooshes you to that page (fun.js) -->
       <div class="door-row">
@@ -97,10 +135,6 @@
         <h3>⭐ How stars work</h3>
         <p>Finish a lesson to earn stars. Your stars are saved in <em>this browser</em> (that's called <code>localStorage</code>), so they're still here tomorrow on this device.</p>
       </div>
-      <div class="card">
-        <h3>🎂 Birthday countdown</h3>
-        <p>Nia's next birthday is in <strong id="bday-countdown">…</strong></p>
-      </div>
     </div>
   </main>
 
@@ -117,5 +151,6 @@
 
   <script src="script.js"></script>
   <script src="fun.js"></script>
+  <script src="birthday.js"></script>
 </body>
 </html>
