@@ -47,7 +47,7 @@ AI made (Claude): the code for every page, both study tools, the Villa's games/d
 I checked it by: studying with both tools and tracking my scores (Term Trainer 5/10 to 7/10, What's It Called? 4/10 to 8/10), and having a classmate test the live site
 
 ## Classmate test + one fix
-Tester: a BMIS 235 classmate (first name to be added; I didn't have it before the deadline)
+Tester: Jack
 What confused them: nothing in the tools. He said the problem statement and both tools hit the terminology problem and the live link worked
 What I fixed: he pointed out the last two "Did it work?" lines were still placeholders, so I finished them
 
